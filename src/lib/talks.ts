@@ -6,7 +6,7 @@ export interface SlideData { pages: number; aspectRatio: string; text: string[] 
 
 const slideFiles = import.meta.glob<SlideData>("../data/slides/*.json", { eager: true, import: "default" });
 
-export async function getTalks() {
+export async function getPublishedTalks() {
   return (await getCollection("talks", ({ data }) => !data.draft))
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }

@@ -1,14 +1,16 @@
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import { groups } from "../data/faq";
+import { getPublishedExperiences } from "../lib/experiences";
+import { getPublishedResources } from "../lib/resources";
 import { markdownSections } from "../lib/search-index";
 import type { SearchDocument } from "../lib/search";
-import { getTalks, isAvailable, slideHeading, slidesFor } from "../lib/talks";
+import { getPublishedTalks, isAvailable, slideHeading, slidesFor } from "../lib/talks";
 
 export async function GET() {
   const [experiences, resources, talks] = await Promise.all([
-    getCollection("experiences", ({ data }) => !data.draft),
-    getCollection("tools", ({ data }) => !data.draft),
-    getTalks(),
+    getPublishedExperiences(),
+    getPublishedResources(),
+    getPublishedTalks(),
   ]);
   const documents: SearchDocument[] = await Promise.all([
     ...experiences.map(async (entry): Promise<SearchDocument> => {

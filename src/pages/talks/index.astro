@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/PageHeader.astro";
-import { formatDuration, getTalks, isAvailable, slideImage, slidesFor } from "../../lib/talks";
+import { formatDuration, getPublishedTalks, isAvailable, slideImage, slidesFor } from "../../lib/talks";
 
-const talks = await getTalks();
+const talks = await getPublishedTalks();
 const available = talks.filter(isAvailable).length;
 // 时间线：同一年的场次只在第一场旁标出年份
 const stops = talks.map((talk, index) => {

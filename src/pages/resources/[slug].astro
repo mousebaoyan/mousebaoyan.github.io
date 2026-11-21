@@ -1,24 +1,25 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import ImageLightbox from "../../components/ImageLightbox.astro";
 import ForumPrompt from "../../components/ForumPrompt.astro";
 import { activitiesForTags, activitySpans, phaseSpans, phasesForTags } from "../../data/calendar";
+import { getPublishedResources } from "../../lib/resources";
 
 export async function getStaticPaths() {
-  const tools = await getCollection("tools", ({ data }) => !data.draft);
-  return tools.map((tool) => ({
-    params: { slug: tool.id },
-    props: { tool },
+  const resources = await getPublishedResources();
+  return resources.map((resource) => ({
+    params: { slug: resource.id },
+    props: { resource },
   }));
 }
 
-const { tool } = Astro.props;
-const { Content } = await render(tool);
+const { resource } = Astro.props;
+const { Content } = await render(resource);
 const spans = phaseSpans();
-const phases = phasesForTags(tool.data.tags, spans);
-const lanes = activitiesForTags(tool.data.tags, activitySpans());
+const phases = phasesForTags(resource.data.tags, spans);
+const lanes = activitiesForTags(resource.data.tags, activitySpans());
 const when = [
   ...lanes.map((lane) => `${lane.name}（${lane.range}，贯穿多个阶段）`),
   ...phases.map((phase) => `${phase.name}（${phase.range}）`),
@@ -26,23 +27,23 @@ const when = [
 const months = Array.from({ length: 12 }, (_, index) => ({ month: index + 1, s: index / 12 }));
 ---
 
-<BaseLayout title={`${tool.data.name} — 保研资源`} description={tool.data.description}>
+<BaseLayout title={`${resource.data.name} — 保研资源`} description={resource.data.description}>
   <div class="container">
     <Breadcrumb crumbs={[
       { label: "首页", href: "/" },
       { label: "保研资源", href: "/resources/" },
-      { label: tool.data.name },
+      { label: resource.data.name },
     ]} />
 
-    <article class="tool-detail">
-      <header class="tool-detail__header">
-        <p class="tool-detail__cat">
-          <span>{tool.data.category}</span>
+    <article class="resource-detail">
+      <header class="resource-detail__header">
+        <p class="resource-detail__cat">
+          <span>{resource.data.category}</span>
           {lanes.map((lane) => <span data-tone="prep">{lane.name}（{lane.range}）</span>)}
           {phases.map((phase) => <span data-tone={phase.tone}>{phase.name}</span>)}
         </p>
-        <h1 class="tool-detail__title display">{tool.data.name}</h1>
-        <p class="tool-detail__desc">{tool.data.description}</p>
+        <h1 class="resource-detail__title display">{resource.data.name}</h1>
+        <p class="resource-detail__desc">{resource.data.description}</p>
         {when.length > 0 && (
           <div class="year" aria-label={`用得上的时间：${when.join("、")}`} role="img">
             <span class="year__months" aria-hidden="true">
@@ -63,13 +64,13 @@ const months = Array.from({ length: 12 }, (_, index) => ({ month: index + 1, s: 
             </span>
           </div>
         )}
-        <div class="tool-detail__meta">
-          <div class="tool-detail__tags">
-            {tool.data.tags.map((t) => (
+        <div class="resource-detail__meta">
+          <div class="resource-detail__tags">
+            {resource.data.tags.map((t) => (
               <span class="chip">{t}</span>
             ))}
           </div>
-          <a class="btn btn--primary" href={tool.data.link} target="_blank" rel="noopener noreferrer">
+          <a class="btn btn--primary" href={resource.data.link} target="_blank" rel="noopener noreferrer">
             打开资源
             <svg viewBox="0 0 24 24" width="16" height="16"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -88,7 +89,7 @@ const months = Array.from({ length: 12 }, (_, index) => ({ month: index + 1, s: 
 </BaseLayout>
 
 <style>
-  .tool-detail {
+  .resource-detail {
     max-width: 740px;
     min-width: 0;
     overflow-wrap: anywhere;
@@ -98,18 +99,18 @@ const months = Array.from({ length: 12 }, (_, index) => ({ month: index + 1, s: 
   [data-tone="camp"] { --tone: var(--tone-camp); --tone-ink: var(--tone-camp-ink); }
   [data-tone="pre"] { --tone: var(--tone-pre); --tone-ink: var(--tone-pre-ink); }
   [data-tone="tm"] { --tone: var(--tone-tm); --tone-ink: var(--tone-tm-ink); }
-  .tool-detail__cat {
+  .resource-detail__cat {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 12px;
     color: var(--ink-3);
     font-size: 14px;
   }
-  .tool-detail__cat [data-tone] {
+  .resource-detail__cat [data-tone] {
     color: var(--tone-ink);
     font-weight: 600;
   }
-  .tool-detail__title {
+  .resource-detail__title {
     font-size: clamp(2rem, 4.4vw, 3rem);
     line-height: 1.15;
     margin: 12px 0 14px;
@@ -184,13 +185,13 @@ const months = Array.from({ length: 12 }, (_, index) => ({ month: index + 1, s: 
       display: none;
     }
   }
-  .tool-detail__desc {
+  .resource-detail__desc {
     font-size: 1.1rem;
     color: var(--ink-2);
     line-height: 1.5;
     margin-bottom: 20px;
   }
-  .tool-detail__meta {
+  .resource-detail__meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -201,7 +202,7 @@ const months = Array.from({ length: 12 }, (_, index) => ({ month: index + 1, s: 
     border-bottom: 1px solid var(--line-soft);
     margin-bottom: 36px;
   }
-  .tool-detail__tags {
+  .resource-detail__tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;

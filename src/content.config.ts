@@ -2,7 +2,7 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-const tools = defineCollection({
+const resources = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/resources" }),
   schema: z.object({
     name: z.string(),
@@ -55,4 +55,4 @@ const talks = defineCollection({
   }),
 });
 
-export const collections = { tools, experiences, talks };
+export const collections = { resources, experiences, talks };

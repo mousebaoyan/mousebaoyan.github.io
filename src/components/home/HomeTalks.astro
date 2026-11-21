@@ -1,7 +1,7 @@
 ---
-import { getTalks, isAvailable, slideImage, slidesFor, talkDate, formatDuration } from "../../lib/talks";
+import { getPublishedTalks, isAvailable, slideImage, slidesFor, talkDate, formatDuration } from "../../lib/talks";
 
-const talks = await getTalks();
+const talks = await getPublishedTalks();
 const latest = talks.find(isAvailable);
 const deck = latest?.data.decks[0];
 const cover = latest && deck ? { src: slideImage(latest, deck, 1), ratio: slidesFor(latest, deck).aspectRatio } : undefined;

@@ -3,12 +3,12 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import SlideDeck from "../../components/SlideDeck.astro";
 import ForumPrompt from "../../components/ForumPrompt.astro";
-import { deckPdf, deckPptx, formatDuration, getTalks, isAvailable, slidesFor, talkDate } from "../../lib/talks";
+import { deckPdf, deckPptx, formatDuration, getPublishedTalks, isAvailable, slidesFor, talkDate } from "../../lib/talks";
 import { statSync } from "node:fs";
 import { join } from "node:path";
 
 export async function getStaticPaths() {
-  return (await getTalks()).filter(isAvailable).map((talk) => ({ params: { slug: talk.id }, props: { talk } }));
+  return (await getPublishedTalks()).filter(isAvailable).map((talk) => ({ params: { slug: talk.id }, props: { talk } }));
 }
 
 const { talk } = Astro.props;

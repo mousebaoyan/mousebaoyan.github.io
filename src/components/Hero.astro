@@ -1,11 +1,12 @@
 ---
-import { getCollection } from "astro:content";
 import { site, forum } from "../site.config";
+import { getPublishedExperiences } from "../lib/experiences";
+import { getPublishedTalks } from "../lib/talks";
 import LogoArt from "./LogoArt.astro";
 
 // 头像用真实投稿人和直播分享人名字的首字
-const experiences = await getCollection("experiences", ({ data }) => !data.draft);
-const talks = await getCollection("talks", ({ data }) => !data.draft);
+const experiences = await getPublishedExperiences();
+const talks = await getPublishedTalks();
 const names = [...new Set([
   ...experiences.map((entry) => entry.data.author),
   ...talks.flatMap((talk) => talk.data.speakers),

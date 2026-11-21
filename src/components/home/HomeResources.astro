@@ -1,9 +1,9 @@
 ---
-import { getCollection } from "astro:content";
 import { activitiesForTags, activitySpans, phaseSpans, phasesForTags } from "../../data/calendar";
+import { getPublishedResources } from "../../lib/resources";
 
-const tools = await getCollection("tools", ({ data }) => !data.draft);
-const featured = tools.filter((tool) => tool.data.featured).slice(0, 3);
+const resources = await getPublishedResources();
+const featured = resources.filter((resource) => resource.data.featured).slice(0, 3);
 // 按标签找出资源用得上的阶段，卡片顶部的小日历条点亮这些阶段
 const spans = phaseSpans();
 const phasesFor = (tags: string[]) => phasesForTags(tags, spans);
@@ -19,30 +19,30 @@ const lanes = activitySpans();
           <p class="resources__lead">查信息、备材料时用得上的网站和工具</p>
         </div>
         <a class="link-arrow" href="/resources/">
-          全部 {tools.length} 个
+          全部 {resources.length} 个
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </header>
       <ul class="resources__list">
-        {featured.map((tool) => (
+        {featured.map((resource) => (
           <li>
-            <a class="resource" href={`/resources/${tool.id}/`}>
+            <a class="resource" href={`/resources/${resource.id}/`}>
               <span class="resource__year" aria-hidden="true">
                 {spans.map((phase) => (
-                  <span data-tone={phasesFor(tool.data.tags).includes(phase) ? phase.tone : undefined}
+                  <span data-tone={phasesFor(resource.data.tags).includes(phase) ? phase.tone : undefined}
                     style={`--s: ${phase.s.toFixed(4)}; --w: ${phase.w.toFixed(4)}`}></span>
                 ))}
-                {activitiesForTags(tool.data.tags, lanes).map((lane) => (
+                {activitiesForTags(resource.data.tags, lanes).map((lane) => (
                   <span class="resource__lane" style={`--s: ${lane.s.toFixed(4)}; --w: ${lane.w.toFixed(4)}`}></span>
                 ))}
               </span>
               <span class="resource__when">
-                {activitiesForTags(tool.data.tags, lanes).map((lane) => <span data-tone="prep">{lane.name}（{lane.range}）</span>)}
-                {phasesFor(tool.data.tags).map((phase) => <span data-tone={phase.tone}>{phase.name}</span>)}
-                {phasesFor(tool.data.tags).length + activitiesForTags(tool.data.tags, lanes).length === 0 && <span>{tool.data.category}</span>}
+                {activitiesForTags(resource.data.tags, lanes).map((lane) => <span data-tone="prep">{lane.name}（{lane.range}）</span>)}
+                {phasesFor(resource.data.tags).map((phase) => <span data-tone={phase.tone}>{phase.name}</span>)}
+                {phasesFor(resource.data.tags).length + activitiesForTags(resource.data.tags, lanes).length === 0 && <span>{resource.data.category}</span>}
               </span>
-              <span class="resource__name">{tool.data.name}</span>
-              <span class="resource__desc">{tool.data.description}</span>
+              <span class="resource__name">{resource.data.name}</span>
+              <span class="resource__desc">{resource.data.description}</span>
             </a>
           </li>
         ))}

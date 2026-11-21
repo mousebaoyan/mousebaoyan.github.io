@@ -1,16 +1,16 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import ArticleOutline from "../../components/ArticleOutline.astro";
 import ImageLightbox from "../../components/ImageLightbox.astro";
 import ArticleTables from "../../components/ArticleTables.astro";
 import ForumPrompt from "../../components/ForumPrompt.astro";
-import { readingStats, shortDate, splitSchool } from "../../lib/experiences";
+import { getPublishedExperiences, readingStats, shortDate, splitSchool } from "../../lib/experiences";
 import "../../styles/article.css";
 
 export async function getStaticPaths() {
-  const experiences = await getCollection("experiences", ({ data }) => !data.draft);
+  const experiences = await getPublishedExperiences();
   return experiences.map((exp) => ({ params: { slug: exp.id }, props: { exp } }));
 }
 
