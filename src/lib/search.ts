@@ -1,4 +1,7 @@
-export type SearchKind = "保研经验" | "保研资源" | "直播回放" | "常见问题";
+const searchKinds = ["保研经验", "保研资源", "直播回放", "常见问题"] as const;
+export type SearchKind = (typeof searchKinds)[number];
+export const searchFilters = ["全部", ...searchKinds] as const;
+export type SearchFilter = (typeof searchFilters)[number];
 export interface SearchSection { heading: string; url: string; text: string }
 export interface SearchDocument {
   title: string;
@@ -27,7 +30,7 @@ export function excerpt(text: string, terms: string[], length = 115): string {
   return `${start ? "…" : ""}${clean.slice(start, start + length)}${start + length < clean.length ? "…" : ""}`;
 }
 
-export function searchDocuments(documents: SearchDocument[], query: string, kind = "全部"): SearchResult[] {
+export function searchDocuments(documents: SearchDocument[], query: string, kind: SearchFilter = "全部"): SearchResult[] {
   const terms = queryTerms(query);
   if (!terms.length) return [];
   const phrase = normalize(query.trim());

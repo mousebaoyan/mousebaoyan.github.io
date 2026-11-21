@@ -1,3 +1,7 @@
+---
+import { searchFilters } from "../lib/search";
+---
+
 <dialog class="site-search" id="site-search" aria-labelledby="search-title">
   <div class="search-shell">
     <header class="search-head">
@@ -13,7 +17,7 @@
       <button type="button" class="search-clear" data-search-clear hidden>清空</button>
     </div>
     <div class="search-filters" role="group" aria-label="搜索范围">
-      {["全部", "保研经验", "保研资源", "直播回放", "常见问题"].map((kind) => <button type="button" data-search-kind={kind} aria-pressed={kind === "全部"}>{kind}</button>)}
+      {searchFilters.map((kind) => <button type="button" data-search-kind={kind} aria-pressed={kind === "全部"}>{kind}</button>)}
     </div>
     <div class="search-body">
       <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
@@ -34,7 +38,7 @@
 </dialog>
 
 <script>
-  import { queryTerms, searchDocuments, type SearchDocument, type SearchResult } from "../lib/search";
+  import { queryTerms, searchDocuments, searchFilters, type SearchDocument, type SearchFilter, type SearchResult } from "../lib/search";
   const dialog = document.querySelector<HTMLDialogElement>("#site-search")!;
   const input = dialog.querySelector<HTMLInputElement>("input")!;
   const results = dialog.querySelector<HTMLOListElement>("[data-search-results]")!;
@@ -44,11 +48,11 @@
   const clear = dialog.querySelector<HTMLButtonElement>("[data-search-clear]")!;
   const more = dialog.querySelector<HTMLButtonElement>("[data-search-more]")!;
   const retry = dialog.querySelector<HTMLButtonElement>("[data-search-retry]")!;
-  const filters = [...dialog.querySelectorAll<HTMLButtonElement>("[data-search-kind]")];
+  const filters = searchFilters.map((filter) => ({ filter, button: dialog.querySelector<HTMLButtonElement>(`[data-search-kind="${filter}"]`)! }));
   let documents: SearchDocument[] | undefined;
   let loading: Promise<void> | undefined;
   let error = false;
-  let kind = "全部";
+  let kind: SearchFilter = "全部";
   let limit = 10;
   let matches: SearchResult[] = [];
   let opener: HTMLElement | null;
@@ -202,10 +206,10 @@
     }
   });
   clear.addEventListener("click", () => { input.value = ""; render(); input.focus(); });
-  filters.forEach((button) => button.addEventListener("click", () => {
-    kind = button.dataset.searchKind!;
+  filters.forEach(({ filter, button }) => button.addEventListener("click", () => {
+    kind = filter;
     limit = 10;
-    filters.forEach((filter) => filter.setAttribute("aria-pressed", String(filter === button)));
+    filters.forEach((other) => other.button.setAttribute("aria-pressed", String(other.filter === filter)));
     render();
   }));
   dialog.querySelectorAll<HTMLButtonElement>("[data-search-suggestion]").forEach((button) => button.addEventListener("click", () => {
