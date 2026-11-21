@@ -1,5 +1,6 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const tools = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/resources" }),
@@ -7,7 +8,7 @@ const tools = defineCollection({
     name: z.string(),
     description: z.string(),
     category: z.enum(["官方", "情报", "材料", "技巧", "备考", "选校", "工具", "其他"]),
-    link: z.string().url(),
+    link: z.url(),
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     tags: z.array(z.string()),
