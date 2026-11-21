@@ -20,7 +20,6 @@
     "@astrojs/check": "^0.9.12",
     "@types/node": "^22.20.5",
     "mdast-util-from-markdown": "^2.0.3",
-    "parse5": "^8.0.1",
     "typescript": "^6.0.3",
     "yaml": "^2.9.1"
   }

@@ -13,7 +13,6 @@
   --bg-alt: #f9fafb;
   --bg-grey: #f3f4f6;
   --surface: #ffffff;          /* 卡片、弹窗 */
-  --surface-hover: #f9fafb;
   --glass: rgba(255, 255, 255, 0.88);
 
   --ink: #14161b;              /* 主文字 */
@@ -57,7 +56,6 @@
   --blue: #2563eb;
   --blue-ink: #1d4ed8;         /* 浅底上的蓝色文字，对比度更高 */
   --blue-ink-strong: #1e3a8a;
-  --blue-hover: #1d4ed8;
   --blue-soft: #e5edfd;
   --blue-wash: #f3f6fe;        /* 极浅的蓝色底，用于提示与悬停 */
   --blue-line: #bccdf7;        /* 卡片悬停描边 */
@@ -69,23 +67,14 @@
   --forum-ink: #23716a;
   --forum-soft: #e3f0ec;
 
-  --purple: #6e56cf;
-  --purple-soft: #f3f0ff;
-
-  /* —— 渐变（旧页面的封面年份仍在使用）—— */
-  --gradient-accent: linear-gradient(135deg, #2563eb 0%, #1f9d63 100%);
-  --gradient-accent-soft: linear-gradient(135deg, #e5edfd 0%, #e3f5ec 100%);
-
   /* —— 始终为深色的区域 —— */
   --bg-dark-gradient: #14161b;
 
-  /* —— 圆角：控件 10 / 卡片 16 / 大面板 24 —— */
+  /* —— 圆角：控件 10 / 卡片 16 —— */
   --r-sm: 10px;
   --r: 16px;
-  --r-lg: 24px;
   --r-pill: 980px;
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.06);
   --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 32px -12px rgba(20, 30, 60, 0.18);
   --shadow-pop: 0 24px 80px rgba(20, 22, 27, 0.16);
 
@@ -117,7 +106,6 @@
   --bg-alt: #13151a;
   --bg-grey: #1a1d23;
   --surface: #15171c;
-  --surface-hover: #1a1d24;
   --glass: rgba(26, 28, 34, 0.88);
 
   --ink: #f3f4f6;
@@ -156,7 +144,6 @@
   --blue: #5b8cff;
   --blue-ink: #8aadff;
   --blue-ink-strong: #b4cbff;
-  --blue-hover: #7a9fff;
   --blue-soft: rgba(91, 140, 255, 0.18);
   --blue-wash: rgba(91, 140, 255, 0.08);
   --blue-line: #2e4170;
@@ -167,15 +154,8 @@
   --forum-ink: #7cc4b8;
   --forum-soft: rgba(46, 128, 112, 0.22);
 
-  --purple: #a48cf5;
-  --purple-soft: rgba(164, 140, 245, 0.16);
-
-  --gradient-accent: linear-gradient(135deg, #5b8cff 0%, #2fbf7c 100%);
-  --gradient-accent-soft: linear-gradient(135deg, rgba(91, 140, 255, 0.18) 0%, rgba(47, 191, 124, 0.18) 100%);
-
   --bg-dark-gradient: #181b21;
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0, 0, 0, 0.4);
   --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px -12px rgba(0, 0, 0, 0.8);
   --shadow-pop: 0 24px 80px rgba(0, 0, 0, 0.6);
 }
