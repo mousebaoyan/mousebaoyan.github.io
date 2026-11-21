@@ -4,7 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
 import ImageLightbox from "../../components/ImageLightbox.astro";
 import ForumPrompt from "../../components/ForumPrompt.astro";
-import { activitiesForTags, activitySpans, phaseSpans, phasesForTags } from "../../data/calendar";
+import { activitiesForTags, activitySpans, monthStarts, phaseSpans, phasesForTags } from "../../data/calendar";
 import { getPublishedResources } from "../../lib/resources";
 
 export async function getStaticPaths() {
@@ -24,7 +24,7 @@ const when = [
   ...lanes.map((lane) => `${lane.name}（${lane.range}，贯穿多个阶段）`),
   ...phases.map((phase) => `${phase.name}（${phase.range}）`),
 ];
-const months = Array.from({ length: 12 }, (_, index) => ({ month: index + 1, s: index / 12 }));
+const months = monthStarts();
 ---
 
 <BaseLayout title={`${resource.data.name} — 保研资源`} description={resource.data.description}>

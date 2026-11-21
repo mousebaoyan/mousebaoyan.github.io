@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHeader from "../../components/PageHeader.astro";
-import { activitiesForTags, activitySpans, phaseSpans, phasesForTags } from "../../data/calendar";
+import { activitiesForTags, activitySpans, monthStarts, phaseSpans, phasesForTags, plainYear, yearPosition } from "../../data/calendar";
 import { getPublishedResources } from "../../lib/resources";
 import { forum } from "../../site.config";
 
@@ -17,10 +17,9 @@ const rows = resources
   }))
   .map((row) => ({ ...row, first: Math.min(2, ...row.phases.map((phase) => phase.s), ...row.activities.map((lane) => lane.s)) }))
   .sort((a, b) => a.first - b.first || a.resource.data.name.localeCompare(b.resource.data.name, "zh"));
-const months = Array.from({ length: 12 }, (_, index) => ({ month: index + 1, s: index / 12 }));
+const months = monthStarts();
 const now = new Date();
-const today = (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 1))
-  / (Date.UTC(now.getFullYear() + 1, 0, 1) - Date.UTC(now.getFullYear(), 0, 1));
+const today = yearPosition(plainYear, now.getMonth() + 1, now.getDate());
 ---
 
 <BaseLayout title="保研资源 — 四非保研鼠群" description="保研相关的网站、工具和参考资料，按用得上的时间排列">
@@ -80,15 +79,14 @@ const today = (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date
   </div>
 </BaseLayout>
 
-<script is:inline>
-  // 按访问者的日期放置「今天」的竖线
+<script is:inline define:vars={{ plainYear }}>
+  // 按访问者的日期放置「今天」的竖线，和阶段条一样按平年换算
   (() => {
     const chart = document.querySelector("[data-chart]");
     if (!chart) return;
     const now = new Date();
-    const y = now.getFullYear();
-    const t0 = Date.UTC(y, 0, 1);
-    const position = (Date.UTC(y, now.getMonth(), now.getDate()) - t0) / (Date.UTC(y + 1, 0, 1) - t0);
+    const t0 = Date.UTC(plainYear, 0, 1);
+    const position = (Date.UTC(plainYear, now.getMonth(), now.getDate()) - t0) / (Date.UTC(plainYear + 1, 0, 1) - t0);
     chart.style.setProperty("--today", position.toFixed(4));
   })();
 </script>

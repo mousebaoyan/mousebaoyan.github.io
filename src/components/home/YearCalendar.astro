@@ -1,35 +1,20 @@
 ---
-import { phases, milestones, activitySpans } from "../../data/calendar";
+import { phases, milestones, activitySpans, monthStarts, phaseSpans, yearPosition } from "../../data/calendar";
 
 // 构建时先按构建日期渲染一次，页面打开时由下方内联脚本按访问者的日期校正
 const now = new Date();
 const year = now.getFullYear();
-const t0 = Date.UTC(year, 0, 1);
-const span = Date.UTC(year + 1, 0, 1) - t0;
-const at = (monthDay: string) => {
-  const [month, day] = monthDay.split("-").map(Number);
-  return (Date.UTC(year, month - 1, day) - t0) / span;
-};
-const today = (Date.UTC(year, now.getMonth(), now.getDate()) - t0) / span;
-const segments = phases.map((phase, index) => {
-  const start = at(phase.start);
-  const end = index + 1 < phases.length ? at(phases[index + 1].start) : 1;
-  return { ...phase, s: start.toFixed(4), w: (end - start).toFixed(4) };
+const today = yearPosition(year, now.getMonth() + 1, now.getDate());
+const spans = phaseSpans(year);
+const segments = spans.map((phase) => ({ ...phase, s: phase.s.toFixed(4), w: phase.w.toFixed(4) }));
+const current = spans.findLastIndex((phase) => phase.s <= today);
+const months = monthStarts(year).map(({ month, s }) => ({ month, s: s.toFixed(4) }));
+const yearMilestones = (milestones[year] ?? []).map((item) => {
+  const [, month, day] = item.date.split("-").map(Number);
+  return { ...item, s: yearPosition(year, month, day), day: `${month} 月 ${day} 日` };
 });
-const current = segments.findLastIndex((phase) => Number(phase.s) <= today);
-const months = Array.from({ length: 12 }, (_, index) => ({
-  month: index + 1,
-  s: at(`${index + 1}-01`).toFixed(4),
-}));
-const yearMilestones = (milestones[year] ?? []).map((item) => ({
-  ...item,
-  s: at(item.date.slice(5)).toFixed(4),
-  label: item.label,
-  day: `${Number(item.date.slice(5, 7))} 月 ${Number(item.date.slice(8))} 日`,
-}));
 const milestonesIn = (index: number) => yearMilestones.filter((item) =>
-  Number(item.s) >= Number(segments[index].s)
-  && Number(item.s) < Number(segments[index].s) + Number(segments[index].w));
+  item.s >= spans[index].s && item.s < spans[index].s + spans[index].w);
 const clientPhases = phases.map(({ id, name, start, cohort }) => ({ id, name, start, cohort }));
 const lanes = activitySpans(year);
 ---
@@ -78,7 +63,7 @@ const lanes = activitySpans(year);
     </div>
   </div>
 
-  <div class="cal__panels" style={`--caret: ${(Number(segments[current].s) + Number(segments[current].w) / 2).toFixed(4)}`}>
+  <div class="cal__panels" style={`--caret: ${(spans[current].s + spans[current].w / 2).toFixed(4)}`}>
     {segments.map((phase, index) => (
       <section class="cal__panel" role="tabpanel" id={`phase-${phase.id}`} aria-labelledby={`phase-tab-${phase.id}`}
         data-tone={phase.tone} hidden={index !== current}>

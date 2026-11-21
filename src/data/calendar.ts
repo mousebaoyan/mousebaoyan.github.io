@@ -142,17 +142,28 @@ export const activities: Activity[] = [
   },
 ];
 
+// 某月某日在一年中的位置（0–1）
+export function yearPosition(year: number, month: number, day: number) {
+  const start = Date.UTC(year, 0, 1);
+  return (Date.UTC(year, month - 1, day) - start) / (Date.UTC(year + 1, 0, 1) - start);
+}
+
+const at = (year: number, monthDay: string) => {
+  const [month, day] = monthDay.split("-").map(Number);
+  return yearPosition(year, month, day);
+};
+
+// 资源时间条不分年份，按平年画；首页日历传入当年
+export const plainYear = 2025;
+
+export const monthStarts = (year = plainYear) =>
+  Array.from({ length: 12 }, (_, index) => ({ month: index + 1, s: yearPosition(year, index + 1, 1) }));
+
 // 各阶段在一年中的起止位置（0–1），资源卡片上的小日历条与首页日历使用同样的划分
-export function phaseSpans(year = 2025) {
-  const t0 = Date.UTC(year, 0, 1);
-  const span = Date.UTC(year + 1, 0, 1) - t0;
-  const at = (monthDay: string) => {
-    const [month, day] = monthDay.split("-").map(Number);
-    return (Date.UTC(year, month - 1, day) - t0) / span;
-  };
+export function phaseSpans(year = plainYear) {
   return phases.map((phase, index) => {
-    const start = at(phase.start);
-    const end = index + 1 < phases.length ? at(phases[index + 1].start) : 1;
+    const start = at(year, phase.start);
+    const end = index + 1 < phases.length ? at(year, phases[index + 1].start) : 1;
     return { ...phase, s: start, w: end - start };
   });
 }
@@ -165,14 +176,8 @@ export function phasesForTags(tags: string[], spans: PhaseSpan[] = phaseSpans())
 }
 
 // 持续活动在一年中的位置（0–1）
-export function activitySpans(year = 2025) {
-  const t0 = Date.UTC(year, 0, 1);
-  const span = Date.UTC(year + 1, 0, 1) - t0;
-  const at = (monthDay: string) => {
-    const [month, day] = monthDay.split("-").map(Number);
-    return (Date.UTC(year, month - 1, day) - t0) / span;
-  };
-  const place = (start: string, end: string) => ({ s: at(start), w: at(end) - at(start) });
+export function activitySpans(year = plainYear) {
+  const place = (start: string, end: string) => ({ s: at(year, start), w: at(year, end) - at(year, start) });
   return activities.map((activity) => ({
     ...activity,
     ...place(activity.start, activity.end),
