@@ -17,7 +17,7 @@
 
 包管理用 npm。开发服务用后台模式启动：`npm run dev -- --background`，用 `npm run astro -- dev status`、`logs`、`stop` 管理。
 
-提交前依次运行 `npm test`、`npm run build`、`npm run test:site`，全部通过。
+提交前依次运行 `npm test`、`npm run build`、`npm run test:site`，全部通过。`npm run build` 先跑 `astro check`，类型错误和弃用提示都会让它失败。
 
 ## 工作方式
 

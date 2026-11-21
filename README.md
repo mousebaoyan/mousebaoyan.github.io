@@ -79,7 +79,7 @@ npm run dev -- --background
 | `npm run astro -- dev stop` | 停止后台服务 |
 | `npm test` | 运行全文搜索测试 |
 | `npm run test:site` | 构建后检查草稿隔离、搜索索引及章节链接、直播课件、站内链接与静态资源 |
-| `npm run build` | 构建静态网站，输出到 `dist/` |
+| `npm run build` | 先用 `astro check` 做类型检查（有提示也算失败），再构建静态网站，输出到 `dist/` |
 | `npm run preview` | 本地预览已构建的网站 |
 
 提交代码前执行：
@@ -116,6 +116,7 @@ src/
 └── workflows/               # GitHub Pages 部署
 scripts/
 ├── talks/build-slides.mjs  # 把课件 PDF 转成网页幻灯片
+├── search.test.mjs          # 全文搜索的排序、摘要与索引
 └── site.test.mjs            # 构建产物、草稿隔离与站内链接检查
 public/                     # Logo、课件图片与 PDF 等静态文件
 ```

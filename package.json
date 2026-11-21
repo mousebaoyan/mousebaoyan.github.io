@@ -8,7 +8,7 @@
   "scripts": {
     "test": "node --test scripts/search.test.mjs",
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro check --minimumFailingSeverity hint && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "test:site": "node --test scripts/site.test.mjs"
@@ -17,8 +17,11 @@
     "astro": "^7.3.5"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.5",
     "mdast-util-from-markdown": "^2.0.3",
     "parse5": "^8.0.1",
+    "typescript": "^6.0.3",
     "yaml": "^2.9.1"
   }
 }
