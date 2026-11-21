@@ -415,110 +415,104 @@ const isActive = (href: string) =>
 </style>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>(".nav__toggle");
-  const menu = document.getElementById("mobile-menu");
-  if (toggle && menu) {
-    const close = () => {
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "展开菜单");
-      menu.hidden = true;
-    };
-    toggle.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!open));
-      menu.hidden = open;
-      toggle.setAttribute("aria-label", open ? "展开菜单" : "收起菜单");
-    });
-    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !menu.hidden) {
-        close();
-        toggle.focus();
-      }
-    });
-    document.addEventListener("click", (event) => {
-      if (event.target instanceof Node && !menu.hidden && !menu.contains(event.target) && !toggle.contains(event.target)) close();
-    });
-    window.matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
-      if (event.matches) close();
-    });
-  }
+  const toggle = document.querySelector<HTMLButtonElement>(".nav__toggle")!;
+  const menu = document.getElementById("mobile-menu")!;
+  const close = () => {
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "展开菜单");
+    menu.hidden = true;
+  };
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    menu.hidden = open;
+    toggle.setAttribute("aria-label", open ? "展开菜单" : "收起菜单");
+  });
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !menu.hidden) {
+      close();
+      toggle.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !menu.hidden && !menu.contains(event.target) && !toggle.contains(event.target)) close();
+  });
+  window.matchMedia("(min-width: 901px)").addEventListener("change", (event) => {
+    if (event.matches) close();
+  });
 
   // 滑动底色：停在当前栏目上，悬停时滑到对应链接
-  const links = document.querySelector<HTMLElement>(".nav__links");
-  const pill = links?.querySelector<HTMLElement>(".nav__pill");
-  if (links && pill) {
-    const active = links.querySelector<HTMLAnchorElement>("a.active");
-    const moveTo = (link: HTMLAnchorElement | null, state: string) => {
-      if (!link) {
-        links.dataset.pill = "none";
-        return;
-      }
-      pill.style.width = `${link.offsetWidth}px`;
-      pill.style.transform = `translateX(${link.offsetLeft}px)`;
-      links.dataset.pill = state;
-    };
-    // 首次定位不做动画
-    pill.style.transition = "none";
-    moveTo(active, "active");
-    requestAnimationFrame(() => requestAnimationFrame(() => pill.style.removeProperty("transition")));
-    links.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
-      link.addEventListener("pointerenter", () => moveTo(link, link === active ? "active" : "hover"));
-      link.addEventListener("focus", () => moveTo(link, link === active ? "active" : "hover"));
-    });
-    links.addEventListener("pointerleave", () => moveTo(active, "active"));
-    links.addEventListener("focusout", (event) => {
-      if (!links.contains(event.relatedTarget as Node)) moveTo(active, "active");
-    });
-    document.fonts?.ready.then(() => moveTo(active, "active"));
-  }
+  const links = document.querySelector<HTMLElement>(".nav__links")!;
+  const pill = links.querySelector<HTMLElement>(".nav__pill")!;
+  const active = links.querySelector<HTMLAnchorElement>("a.active");
+  const moveTo = (link: HTMLAnchorElement | null, state: string) => {
+    if (!link) {
+      links.dataset.pill = "none";
+      return;
+    }
+    pill.style.width = `${link.offsetWidth}px`;
+    pill.style.transform = `translateX(${link.offsetLeft}px)`;
+    links.dataset.pill = state;
+  };
+  // 首次定位不做动画
+  pill.style.transition = "none";
+  moveTo(active, "active");
+  requestAnimationFrame(() => requestAnimationFrame(() => pill.style.removeProperty("transition")));
+  links.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+    link.addEventListener("pointerenter", () => moveTo(link, link === active ? "active" : "hover"));
+    link.addEventListener("focus", () => moveTo(link, link === active ? "active" : "hover"));
+  });
+  links.addEventListener("pointerleave", () => moveTo(active, "active"));
+  links.addEventListener("focusout", (event) => {
+    if (!links.contains(event.relatedTarget as Node)) moveTo(active, "active");
+  });
+  document.fonts.ready.then(() => moveTo(active, "active"));
 
   // 主题切换：与系统一致时不记录选择，系统切换时继续跟随
-  const themeButton = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-  if (themeButton) {
-    const root = document.documentElement;
-    const system = matchMedia("(prefers-color-scheme: dark)");
-    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-    const label = () => {
-      const text = root.dataset.theme === "dark" ? "切换到浅色模式" : "切换到深色模式";
-      themeButton.setAttribute("aria-label", text);
-      themeButton.title = text;
-    };
-    const apply = (theme: string) => {
-      root.dataset.theme = theme;
-      label();
-      window.dispatchEvent(new CustomEvent("themechange", { detail: theme }));
-    };
+  const themeButton = document.querySelector<HTMLButtonElement>("[data-theme-toggle]")!;
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const label = () => {
+    const text = root.dataset.theme === "dark" ? "切换到浅色模式" : "切换到深色模式";
+    themeButton.setAttribute("aria-label", text);
+    themeButton.title = text;
+  };
+  const apply = (theme: string) => {
+    root.dataset.theme = theme;
     label();
-    themeButton.addEventListener("click", () => {
-      const next = root.dataset.theme === "dark" ? "light" : "dark";
-      try {
-        if ((next === "dark") === system.matches) localStorage.removeItem("theme");
-        else localStorage.setItem("theme", next);
-      } catch { /* 无法存储时只切换当前页面 */ }
-      if (!document.startViewTransition || !motion.matches) {
-        apply(next);
-        return;
-      }
-      // 新主题从按钮处以圆形展开
-      const rect = themeButton.getBoundingClientRect();
-      const x = rect.left + rect.width / 2;
-      const y = rect.top + rect.height / 2;
-      const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-      root.dataset.themeSwitch = "";
-      const transition = document.startViewTransition(() => apply(next));
-      transition.ready.then(() => {
-        root.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-          { duration: 560, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" },
-        );
-      }).catch(() => {});
-      transition.finished.finally(() => delete root.dataset.themeSwitch);
-    });
-    system.addEventListener("change", (event) => {
-      let stored = null;
-      try { stored = localStorage.getItem("theme"); } catch { /* 视为未选择 */ }
-      if (!stored) apply(event.matches ? "dark" : "light");
-    });
-  }
+    window.dispatchEvent(new CustomEvent("themechange", { detail: theme }));
+  };
+  label();
+  themeButton.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    try {
+      if ((next === "dark") === system.matches) localStorage.removeItem("theme");
+      else localStorage.setItem("theme", next);
+    } catch { /* 无法存储时只切换当前页面 */ }
+    if (!document.startViewTransition || !motion.matches) {
+      apply(next);
+      return;
+    }
+    // 新主题从按钮处以圆形展开
+    const rect = themeButton.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.dataset.themeSwitch = "";
+    const transition = document.startViewTransition(() => apply(next));
+    transition.ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 560, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" },
+      );
+    }).catch(() => {});
+    transition.finished.finally(() => delete root.dataset.themeSwitch);
+  });
+  system.addEventListener("change", (event) => {
+    let stored = null;
+    try { stored = localStorage.getItem("theme"); } catch { /* 视为未选择 */ }
+    if (!stored) apply(event.matches ? "dark" : "light");
+  });
 </script>

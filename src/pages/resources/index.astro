@@ -83,7 +83,6 @@ const today = yearPosition(plainYear, now.getMonth() + 1, now.getDate());
   // 按访问者的日期放置「今天」的竖线，和阶段条一样按平年换算
   (() => {
     const chart = document.querySelector("[data-chart]");
-    if (!chart) return;
     const now = new Date();
     const t0 = Date.UTC(plainYear, 0, 1);
     const position = (Date.UTC(plainYear, now.getMonth(), now.getDate()) - t0) / (Date.UTC(plainYear + 1, 0, 1) - t0);

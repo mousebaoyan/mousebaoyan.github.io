@@ -311,7 +311,7 @@ const rules = [
       clearTimeout(timer);
       reset();
       try {
-        await navigator.clipboard.writeText(copyButton.dataset.copyGroup ?? "");
+        await navigator.clipboard.writeText(copyButton.dataset.copyGroup!);
         copyButton.dataset.copied = "";
         copyButton.querySelector<HTMLElement>("[data-copy-label]")!.textContent = "已复制";
         copyStatus.textContent = "群号已复制，可以在 QQ 中粘贴搜索";

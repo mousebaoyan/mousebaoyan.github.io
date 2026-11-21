@@ -74,8 +74,8 @@ const placed = groups.map((group) => {
 <script>
   // 路线：从本科类型的圆点画一条曲线到每条录取去向，随布局变化重画
   const map = document.querySelector<HTMLElement>("[data-route-map]");
-  const svg = map?.querySelector<SVGSVGElement>(".map__lines");
-  if (map && svg) {
+  if (map) {
+    const svg = map.querySelector<SVGSVGElement>(".map__lines")!;
     const NS = "http://www.w3.org/2000/svg";
     const routes = [...map.querySelectorAll<HTMLAnchorElement>(".map__route")];
     const paths = routes.map(() => svg.appendChild(document.createElementNS(NS, "path")));
@@ -118,7 +118,7 @@ const placed = groups.map((group) => {
       route.addEventListener("blur", () => highlight(null));
     });
     new ResizeObserver(draw).observe(map);
-    document.fonts?.ready.then(draw);
+    document.fonts.ready.then(draw);
   }
 </script>
 

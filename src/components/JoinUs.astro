@@ -174,7 +174,7 @@ const spaced = (number: string) => number.replace(/(\d{3})(?=\d)/g, "$1 ");
     btn.addEventListener("click", async () => {
       clearTimeout(timer);
       try {
-        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+        await navigator.clipboard.writeText(btn.dataset.copy!);
         btn.dataset.copied = "";
         label.textContent = "已复制";
       } catch {
