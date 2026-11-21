@@ -8,21 +8,21 @@ const available = talks.filter(isAvailable).length;
 // 时间线：同一年的场次只在第一场旁标出年份
 const stops = talks.map((talk, index) => {
   const year = talk.data.date.getFullYear();
-  const deck = talk.data.decks[0];
-  const pages = talk.data.decks.reduce((sum, item) => sum + slidesFor(talk, item).pages, 0);
-  const slides = deck ? slidesFor(talk, deck) : undefined;
+  const decks = talk.data.decks.map((deck) => ({ deck, slides: slidesFor(talk, deck) }));
+  const pages = decks.reduce((sum, { slides }) => sum + slides.pages, 0);
+  const first = decks[0];
   // 章节第一页只有章节名（过渡页）时，缩略图改用下一页，链接仍指向章节开头
-  const chapters = deck && slides ? deck.chapters.slice(0, 5).map((chapter, i) => {
-    const next = deck.chapters[i + 1]?.page ?? slides.pages + 1;
-    const divider = (slides.text[chapter.page - 1] ?? "").trim().split("\n").length <= 1;
+  const chapters = first ? first.deck.chapters.slice(0, 5).map((chapter, i) => {
+    const next = first.deck.chapters[i + 1]?.page ?? first.slides.pages + 1;
+    const divider = first.slides.text[chapter.page - 1].trim().split("\n").length <= 1;
     return { ...chapter, thumb: divider && chapter.page + 1 < next ? chapter.page + 1 : chapter.page };
   }) : [];
   return {
     talk,
-    deck,
+    deck: first?.deck,
     pages,
     chapters,
-    more: deck ? deck.chapters.length > chapters.length : false,
+    more: first ? first.deck.chapters.length > chapters.length : false,
     year: index === 0 || talks[index - 1].data.date.getFullYear() !== year ? year : undefined,
     month: `${talk.data.date.getMonth() + 1} 月`,
   };

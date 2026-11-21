@@ -8,7 +8,7 @@ interface Props {
 const { talk, deck } = Astro.props;
 const slides = slidesFor(talk, deck);
 const pages = Array.from({ length: slides.pages }, (_, index) => index + 1);
-const firstLine = (page: number) => slides.text[page - 1]?.split("\n")[0] ?? "";
+const firstLine = (page: number) => slides.text[page - 1].split("\n")[0];
 ---
 
 <div class="deck" data-deck={deck.id} data-pages={slides.pages} style={`--slide-ratio: ${slides.aspectRatio}`}>

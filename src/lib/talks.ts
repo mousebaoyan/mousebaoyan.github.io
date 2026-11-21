@@ -17,6 +17,8 @@ export const isAvailable = (talk: Talk) => Boolean(talk.data.bvid);
 export function slidesFor(talk: Talk, deck: Deck): SlideData {
   const data = slideFiles[`../data/slides/${talk.id}--${deck.id}.json`];
   if (!data) throw new Error(`Missing slides for ${talk.id}/${deck.id}. Run scripts/talks/build-slides.mjs first.`);
+  const outside = deck.chapters.find((chapter) => chapter.page > data.pages);
+  if (outside) throw new Error(`${talk.id}/${deck.id}: chapter "${outside.title}" starts after the last slide.`);
   return data;
 }
 
@@ -40,7 +42,7 @@ export function formatDuration(seconds: number) {
 
 // 课件页面的标题：第一行像标题（较短、不是列表项或句子）时直接使用，否则取所在章节名
 export function slideHeading(deck: Deck, slides: SlideData, page: number) {
-  const firstLine = slides.text[page - 1]?.split("\n")[0]?.trim() ?? "";
+  const firstLine = slides.text[page - 1].split("\n")[0].trim();
   const looksLikeTitle = firstLine && Array.from(firstLine).length <= 16 && !/^[·•\-]|[。，；：:]$/u.test(firstLine);
   const chapter = deck.chapters.filter((item) => item.page <= page).at(-1);
   return `第 ${page} 页 · ${looksLikeTitle ? firstLine : chapter?.title ?? deck.title}`;
