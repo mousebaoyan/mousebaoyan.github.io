@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { searchDocuments, excerpt } from "../src/lib/search.ts";
-import { markdownSections } from "../src/lib/search-index.ts";
+import { markdownSections, repeatsTitle } from "../src/lib/search-index.ts";
 
 const documents = [
   { title: "我的保研经历", kind: "保研经验", url: "/experiences/example/", meta: "计算机",
@@ -37,4 +37,12 @@ test("Markdown indexing retains readable content and uses actual rendered headin
   assert.equal(sections[1].text, "阅读论文。");
   assert.equal(sections[2].url, `/article/#${encodeURIComponent("导师-1")}`);
   assert.ok(!JSON.stringify(sections).includes("private-url"));
+});
+test("a title repeated by the first rendered element is detected from the Markdown structure", () => {
+  for (const body of ["# 我的 保研经历\n\n正文", "我的保研经历\n===\n\n正文", "#\t我的保研经历\n\n正文", "<!-- 来源 -->\n\n# 我的保研经历\n\n正文"]) {
+    assert.equal(repeatsTitle(body, "我的保研经历"), true, body);
+  }
+  for (const body of ["开场白\n\n# 我的保研经历", "    # 我的保研经历\n\n正文", "    # 示例\n\n## 我的保研经历", "# 另一个标题", ""]) {
+    assert.equal(repeatsTitle(body, "我的保研经历"), false, body);
+  }
 });

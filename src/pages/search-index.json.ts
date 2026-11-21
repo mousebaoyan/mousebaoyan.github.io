@@ -2,7 +2,7 @@ import { render } from "astro:content";
 import { groups } from "../data/faq";
 import { getPublishedExperiences } from "../lib/experiences";
 import { getPublishedResources } from "../lib/resources";
-import { markdownSections } from "../lib/search-index";
+import { markdownSections, repeatsTitle } from "../lib/search-index";
 import type { SearchDocument } from "../lib/search";
 import { getPublishedTalks, isAvailable, slideHeading, slidesFor } from "../lib/talks";
 
@@ -17,8 +17,7 @@ export async function GET() {
       const url = `/experiences/${entry.id}/`;
       const { headings } = await render(entry);
       const sections = markdownSections(entry.body ?? "", url, headings);
-      // The reader hides a Markdown h1 that repeats the page title.
-      if (headings[0]?.depth === 1 && headings[0].text.replace(/\s+/g, "") === entry.data.title.replace(/\s+/g, "")) {
+      if (repeatsTitle(entry.body ?? "", entry.data.title)) {
         const repeatedTitle = `${url}#${encodeURIComponent(headings[0].slug)}`;
         sections.forEach((section) => { if (section.url === repeatedTitle) section.url = url; });
       }

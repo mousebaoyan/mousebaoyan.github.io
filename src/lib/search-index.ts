@@ -13,6 +13,12 @@ function plainText(node: { type: string; value?: string; alt?: string | null; ch
   return "";
 }
 
+// 正文的第一个元素是和标题相同的 h1 时，阅读页隐藏这个 h1（注释不算元素）
+export function repeatsTitle(body: string, title: string) {
+  const first = fromMarkdown(body).children.find((node) => !(node.type === "html" && node.value.startsWith("<!--")));
+  return first?.type === "heading" && first.depth === 1 && plainText(first).replace(/\s+/g, "") === title.replace(/\s+/g, "");
+}
+
 export function markdownSections(body: string, url: string, headings: { slug: string; text: string }[]): SearchSection[] {
   const sections: SearchSection[] = [];
   let current: SearchSection = { heading: "", url, text: "" };

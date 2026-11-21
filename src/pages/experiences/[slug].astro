@@ -7,6 +7,7 @@ import ImageLightbox from "../../components/ImageLightbox.astro";
 import ArticleTables from "../../components/ArticleTables.astro";
 import ForumPrompt from "../../components/ForumPrompt.astro";
 import { getPublishedExperiences, readingStats, shortDate, splitSchool } from "../../lib/experiences";
+import { repeatsTitle } from "../../lib/search-index";
 import "../../styles/article.css";
 
 export async function getStaticPaths() {
@@ -17,9 +18,7 @@ export async function getStaticPaths() {
 const { exp } = Astro.props;
 const { Content, headings } = await render(exp);
 const outline = headings.filter(({ depth }) => depth === 2 || depth === 3);
-const normalizeTitle = (text: string) => text.replace(/\s+/g, "").trim();
-const hasDuplicateTitle = headings[0]?.depth === 1
-  && normalizeTitle(headings[0].text) === normalizeTitle(exp.data.title);
+const hasDuplicateTitle = repeatsTitle(exp.body ?? "", exp.data.title);
 const hasSourceNote = hasDuplicateTitle
   && /^# [^\n]+\n+(?:作者|原文链接)[：:]/u.test((exp.body ?? "").trim());
 const { words: wordCount, minutes: readingMinutes } = readingStats(exp.body);
