@@ -8,13 +8,21 @@ import { parse } from "yaml";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = join(root, "dist");
 const isFile = (path) => existsSync(path) && statSync(path).isFile();
-const frontmatter = (path) => parse(readFileSync(path, "utf8").split(/^---\s*$/m)[1]);
 function filesIn(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = join(directory, entry.name);
     return entry.isDirectory() ? filesIn(path) : [path];
   });
 }
+const content = ["experiences", "resources", "talks"].flatMap((collection) => {
+  const directory = join(root, "src/content", collection);
+  return filesIn(directory).filter((path) => path.endsWith(".md")).map((path) => {
+    const metadata = parse(readFileSync(path, "utf8").split(/^---\s*$/m)[1]);
+    // Talks only get a page (and search entry) once their recording is available.
+    const published = !metadata.draft && (collection !== "talks" || Boolean(metadata.bvid));
+    return { collection, slug: relative(directory, path).replace(/\.md$/, ""), metadata, published };
+  });
+});
 
 assert.ok(existsSync(join(dist, "index.html")), "Run npm run build before npm run test:site.");
 
@@ -22,18 +30,8 @@ test("search index contains published content only, with real section targets", 
   const documents = JSON.parse(readFileSync(join(dist, "search-index.json"), "utf8"));
   const urls = new Set(documents.map((document) => document.url));
   assert.equal(urls.size, documents.length, "Do not duplicate pages in search results");
-  for (const collection of ["experiences", "resources"]) {
-    for (const path of filesIn(join(root, "src/content", collection)).filter((path) => path.endsWith(".md"))) {
-      const metadata = frontmatter(path);
-      const slug = relative(join(root, "src/content", collection), path).replace(/\.md$/, "");
-      assert.equal(urls.has(`/${collection}/${slug}/`), !metadata.draft);
-    }
-  }
-  // Talks only get a page (and search entry) once their recording is available.
-  for (const path of filesIn(join(root, "src/content/talks")).filter((path) => path.endsWith(".md"))) {
-    const metadata = frontmatter(path);
-    const slug = relative(join(root, "src/content/talks"), path).replace(/\.md$/, "");
-    assert.equal(urls.has(`/talks/${slug}/`), Boolean(metadata.bvid) && !metadata.draft);
+  for (const { collection, slug, published } of content) {
+    assert.equal(urls.has(`/${collection}/${slug}/`), published, `${collection}/${slug}: incorrect search visibility`);
   }
   assert.ok(documents.some((document) => document.kind === "常见问题"));
   for (const document of documents) {
@@ -47,29 +45,14 @@ test("search index contains published content only, with real section targets", 
 });
 
 test("published content has detail pages while drafts have no generated route", () => {
-  for (const collection of ["experiences", "resources"]) {
-    const directory = join(root, "src/content", collection);
-    for (const path of filesIn(directory).filter((path) => path.endsWith(".md"))) {
-      const metadata = frontmatter(path);
-      const slug = relative(directory, path).replace(/\.md$/, "");
-      const output = join(dist, collection, slug, "index.html");
-      assert.equal(existsSync(output), !metadata.draft, `${collection}/${slug}: incorrect draft visibility`);
-    }
-  }
-  for (const path of filesIn(join(root, "src/content/talks")).filter((path) => path.endsWith(".md"))) {
-    const metadata = frontmatter(path);
-    const slug = relative(join(root, "src/content/talks"), path).replace(/\.md$/, "");
-    assert.equal(existsSync(join(dist, "talks", slug, "index.html")), Boolean(metadata.bvid) && !metadata.draft,
-      `talks/${slug}: pages are generated only for published talks with a recording`);
+  for (const { collection, slug, published } of content) {
+    assert.equal(existsSync(join(dist, collection, slug, "index.html")), published, `${collection}/${slug}: incorrect page visibility`);
   }
 });
 
 test("talk pages offer every slide, PDF, and available PPTX source", () => {
   const timeline = readFileSync(join(dist, "talks/index.html"), "utf8");
-  for (const path of filesIn(join(root, "src/content/talks")).filter((path) => path.endsWith(".md"))) {
-    const metadata = frontmatter(path);
-    const slug = relative(join(root, "src/content/talks"), path).replace(/\.md$/, "");
-    if (!metadata.bvid || metadata.draft) continue;
+  for (const { slug, metadata } of content.filter((entry) => entry.collection === "talks" && entry.published)) {
     const html = readFileSync(join(dist, "talks", slug, "index.html"), "utf8");
     assert.ok(timeline.includes(`href="/talks/${slug}/"`), `${slug}: missing replay on timeline`);
     assert.ok(html.includes(`player.bilibili.com/player.html?bvid=${metadata.bvid}`), `${slug}: missing video player`);
