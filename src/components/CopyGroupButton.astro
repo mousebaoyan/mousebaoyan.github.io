@@ -1,0 +1,82 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"button"> {
+  number: string;
+  label: string;
+}
+const { number, label, ...attributes } = Astro.props;
+---
+
+<button {...attributes} type="button" data-copy-group={number}>
+  <svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+  <span data-copy-label>复制群号</span><span class="visually-hidden">（{label}）</span>
+</button>
+
+<style>
+  .copy-check {
+    width: 0;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-right: -8px; /* Cancels the button's 8px gap so the label stays centered */
+    opacity: 0;
+    transition: width 0.3s var(--ease-out), margin 0.3s var(--ease-out), opacity 0.2s ease;
+  }
+  .copy-check path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+  }
+  [data-copied] .copy-check {
+    width: 16px;
+    margin-right: 0;
+    opacity: 1;
+  }
+  [data-copied] .copy-check path {
+    animation: copy-check-draw 0.45s var(--ease-out) 0.08s forwards;
+  }
+  @keyframes copy-check-draw {
+    to { stroke-dashoffset: 0; }
+  }
+</style>
+
+<script>
+  // The page renders one [data-copy-status] line; test:site checks it.
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-copy-group]");
+  const status = document.querySelector<HTMLElement>("[data-copy-status]")!;
+  const hint = status.textContent;
+  let writing = false;
+  let timer: ReturnType<typeof setTimeout>;
+  const reset = () => {
+    buttons.forEach((button) => {
+      delete button.dataset.copied;
+      button.querySelector<HTMLElement>("[data-copy-label]")!.textContent = "复制群号";
+    });
+    status.textContent = hint;
+  };
+  buttons.forEach((button) => button.addEventListener("click", async () => {
+    // One write at a time, so the feedback always matches what ends up on the clipboard.
+    if (writing) return;
+    writing = true;
+    clearTimeout(timer);
+    reset();
+    let copied = true;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyGroup!);
+    } catch {
+      copied = false;
+    }
+    writing = false;
+    if (copied) {
+      button.dataset.copied = "";
+      button.querySelector<HTMLElement>("[data-copy-label]")!.textContent = "已复制";
+      status.textContent = "群号已复制，可以在 QQ 中粘贴搜索";
+    } else {
+      status.textContent = "复制失败，请手动选中上方群号";
+    }
+    timer = setTimeout(reset, 2400);
+  }));
+</script>

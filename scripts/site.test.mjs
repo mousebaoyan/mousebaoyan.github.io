@@ -105,3 +105,14 @@ test("detail pages point discussion to the forum", () => {
     assert.equal(html.includes('class="forum-prompt'), isDetail, `${route}: incorrect forum prompt visibility`);
   }
 });
+
+test("pages with copy buttons have one status line for the result", () => {
+  for (const file of filesIn(dist).filter((path) => path.endsWith(".html"))) {
+    const markup = readFileSync(file, "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
+    const tags = markup.match(/<\w+\s[^>]*>/g) ?? [];
+    if (!tags.some((tag) => /^<button\s/.test(tag) && /\sdata-copy-group=/.test(tag))) continue;
+    const status = tags.filter((tag) => /\sdata-copy-status[\s=>]/.test(tag));
+    assert.equal(status.length, 1, `${relative(dist, file)}: needs exactly one [data-copy-status]`);
+    assert.match(status[0], /\srole="status"/, `${relative(dist, file)}: the copy status line needs role="status"`);
+  }
+});

@@ -1,10 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LogoArt from "../components/LogoArt.astro";
-import { qqGroups } from "../site.config";
+import CopyGroupButton from "../components/CopyGroupButton.astro";
+import { qqGroups, spacedNumber } from "../site.config";
 
 const [first, second] = qqGroups;
-const spaced = (number: string) => number.replace(/(\d{3})(?=\d)/g, "$1 ");
 const steps = [
   { title: "搜索群号", text: `优先在 QQ 中搜索${first.label} ${first.number}，确认群名是“${first.name}”；${first.label}满了再加${second.label} ${second.number}` },
   { title: "填写申请", text: "申请信息里写明年级和本科院校" },
@@ -29,12 +29,9 @@ const rules = [
             {qqGroups.map((group) => (
               <div class="join-hero__group">
                 <span class="join-hero__label">QQ {group.label}</span>
-                <strong class="join-hero__number" aria-label={group.number}>{spaced(group.number)}</strong>
+                <strong class="join-hero__number" aria-label={group.number}>{spacedNumber(group.number)}</strong>
                 <div class="join-hero__actions">
-                  <button class="btn btn--primary" type="button" data-copy-group={group.number}>
-                    <svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                    <span data-copy-label>复制群号</span>
-                  </button>
+                  <CopyGroupButton class="btn btn--primary" number={group.number} label={group.label} />
                   <a class="btn btn--secondary" href={group.joinUrl} target="_blank" rel="noopener noreferrer">
                     打开 QQ 加群<span class="visually-hidden">（新窗口打开）</span>
                   </a>
@@ -42,7 +39,7 @@ const rules = [
               </div>
             ))}
           </div>
-          <p class="join-hero__status" role="status" aria-live="polite">优先加{first.label}，{first.label}满了再加{second.label}；链接打不开时，在 QQ 中搜索群号即可</p>
+          <p class="join-hero__status" role="status" data-copy-status>优先加{first.label}，{first.label}满了再加{second.label}；链接打不开时，在 QQ 中搜索群号即可</p>
         </div>
       </div>
       <div class="join-hero__art">
@@ -293,32 +290,3 @@ const rules = [
     }
   }
 </style>
-
-<script>
-  const copyButtons = document.querySelectorAll<HTMLButtonElement>("[data-copy-group]");
-  const copyStatus = document.querySelector<HTMLElement>(".join-hero__status")!;
-  const hint = copyStatus.textContent;
-  let timer: ReturnType<typeof setTimeout>;
-  const reset = () => {
-    copyButtons.forEach((button) => {
-      delete button.dataset.copied;
-      button.querySelector<HTMLElement>("[data-copy-label]")!.textContent = "复制群号";
-    });
-    copyStatus.textContent = hint;
-  };
-  copyButtons.forEach((copyButton) => {
-    copyButton.addEventListener("click", async () => {
-      clearTimeout(timer);
-      reset();
-      try {
-        await navigator.clipboard.writeText(copyButton.dataset.copyGroup!);
-        copyButton.dataset.copied = "";
-        copyButton.querySelector<HTMLElement>("[data-copy-label]")!.textContent = "已复制";
-        copyStatus.textContent = "群号已复制，可以在 QQ 中粘贴搜索";
-      } catch {
-        copyStatus.textContent = "复制失败，请手动选中上方群号";
-      }
-      timer = setTimeout(reset, 2400);
-    });
-  });
-</script>

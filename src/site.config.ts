@@ -27,6 +27,8 @@ export const qqGroups = [
   },
 ];
 
+export const spacedNumber = (number: string) => number.replace(/(\d{3})(?=\d)/g, "$1 ");
+
 // 鼠洞论坛 —— 网站只做展示，提问和讨论都到论坛；导航、首页、页脚、详情页和公告共用
 export const forum = {
   name: "鼠洞",

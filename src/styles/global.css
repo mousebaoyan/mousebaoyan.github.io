@@ -458,35 +458,6 @@ summary {
   transform: translateY(0) scale(0.995);
 }
 
-/* —— 复制成功：对勾描出 —— */
-.copy-check {
-  width: 0;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  margin-right: -8px; /* 抵消按钮的 8px 间距，未复制时文字保持居中 */
-  opacity: 0;
-  transition: width 0.3s var(--ease-out), margin 0.3s var(--ease-out), opacity 0.2s ease;
-}
-.copy-check path {
-  stroke-dasharray: 24;
-  stroke-dashoffset: 24;
-}
-[data-copied] .copy-check {
-  width: 16px;
-  margin-right: 0;
-  opacity: 1;
-}
-[data-copied] .copy-check path {
-  animation: copy-check-draw 0.45s var(--ease-out) 0.08s forwards;
-}
-@keyframes copy-check-draw {
-  to { stroke-dashoffset: 0; }
-}
-
 /* —— 代码高亮：跟随页面主题 —— */
 .astro-code span {
   color: var(--shiki-light);

@@ -1,8 +1,6 @@
 ---
-import { qqGroups } from "../site.config";
-
-// 群号三位一组显示，复制时不带空格
-const spaced = (number: string) => number.replace(/(\d{3})(?=\d)/g, "$1 ");
+import CopyGroupButton from "./CopyGroupButton.astro";
+import { qqGroups, spacedNumber } from "../site.config";
 ---
 
 <section class="join" id="join" aria-labelledby="join-title">
@@ -17,13 +15,14 @@ const spaced = (number: string) => number.replace(/(\d{3})(?=\d)/g, "$1 ");
       {qqGroups.map((group) => (
         <div class="join__qq">
           <span class="join__label">QQ {group.label}</span>
-          <strong class="join__number display" aria-label={group.number}>{spaced(group.number)}</strong>
+          <strong class="join__number display" aria-label={group.number}>{spacedNumber(group.number)}</strong>
           <div class="join__actions">
-            <button class="join__btn join__btn--copy" type="button" data-copy={group.number}><svg class="copy-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg><span data-copy-label>复制群号</span></button>
+            <CopyGroupButton class="join__btn join__btn--copy" number={group.number} label={group.label} />
             <a class="join__btn" href={group.joinUrl} target="_blank" rel="noopener noreferrer">打开 QQ 加群<span class="visually-hidden">（新窗口打开）</span></a>
           </div>
         </div>
       ))}
+      <p class="join__status" role="status" data-copy-status></p>
     </div>
   </div>
 </section>
@@ -78,9 +77,18 @@ const spaced = (number: string) => number.replace(/(\d{3})(?=\d)/g, "$1 ");
     }
   }
   .join__groups {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(2, auto);
     gap: 32px clamp(32px, 4vw, 56px);
+  }
+  /* Sits in the banner's bottom padding so the message does not move the buttons */
+  .join__status {
+    position: absolute;
+    top: 100%;
+    margin-top: 12px;
+    color: var(--on-dark-2);
+    font-size: 13px;
   }
   .join__qq {
     display: grid;
@@ -166,24 +174,3 @@ const spaced = (number: string) => number.replace(/(\d{3})(?=\d)/g, "$1 ");
     }
   }
 </style>
-
-<script>
-  document.querySelectorAll<HTMLButtonElement>(".join__btn--copy").forEach((btn) => {
-    const label = btn.querySelector<HTMLElement>("[data-copy-label]")!;
-    let timer: ReturnType<typeof setTimeout>;
-    btn.addEventListener("click", async () => {
-      clearTimeout(timer);
-      try {
-        await navigator.clipboard.writeText(btn.dataset.copy!);
-        btn.dataset.copied = "";
-        label.textContent = "已复制";
-      } catch {
-        label.textContent = "复制失败，请手动选中群号";
-      }
-      timer = setTimeout(() => {
-        delete btn.dataset.copied;
-        label.textContent = "复制群号";
-      }, 1800);
-    });
-  });
-</script>
