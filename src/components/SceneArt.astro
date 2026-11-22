@@ -73,20 +73,10 @@ const { name, class: className } = Astro.props;
 
 <style>
   .art {
-    --art-ink: #344242;
-    --art-sun: #f4be92;
-    --art-paper: #f6f1e5;
-    --art-dot: #a6aca8;
     display: block;
     width: 100%;
     height: auto;
     overflow: visible;
-  }
-  :global(:root[data-theme="dark"]) .art {
-    --art-ink: #b4bdb9;
-    --art-sun: #b8785a;
-    --art-paper: #1d2125;
-    --art-dot: #5f6866;
   }
   .art :is(.art__line, .art__paper, .art__route, .art__ink, .art__ink-line, .art__bar) {
     stroke-linecap: round;

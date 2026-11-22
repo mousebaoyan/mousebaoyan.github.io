@@ -19,13 +19,9 @@ const { priority = false } = Astro.props;
 
 <style>
   .logo-art {
-    --sun: #f4be92;
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 0.96;
-  }
-  :global(:root[data-theme="dark"]) .logo-art {
-    --sun: #b8785a;
   }
   .logo-art__sun {
     position: absolute;
@@ -34,7 +30,7 @@ const { priority = false } = Astro.props;
     width: 58%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: var(--sun);
+    background: var(--art-sun);
   }
   .logo-art__dot {
     position: absolute;
@@ -45,7 +41,7 @@ const { priority = false } = Astro.props;
     top: 4%;
     left: 22%;
     width: 4%;
-    background: var(--sun);
+    background: var(--art-sun);
   }
   .logo-art__dot--b {
     top: 12%;
@@ -67,7 +63,7 @@ const { priority = false } = Astro.props;
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: 28%;
-    box-shadow: 0 30px 60px -28px rgba(52, 66, 66, 0.45);
+    box-shadow: var(--art-shadow);
     rotate: -4deg;
   }
   .logo-art__tile img {

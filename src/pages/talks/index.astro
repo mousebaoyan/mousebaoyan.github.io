@@ -166,7 +166,7 @@ const stops = talks.map((talk, index) => {
     aspect-ratio: 16 / 9;
     border: 1px solid var(--line-soft);
     border-radius: 14px;
-    background: #fff;
+    background: var(--slide-paper);
   }
   .talk__cover img {
     width: 100%;
@@ -189,7 +189,7 @@ const stops = talks.map((talk, index) => {
     border-radius: 50%;
     background: var(--ink);
     color: var(--on-ink);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    box-shadow: var(--shadow-play);
     transition: transform 0.3s var(--ease-quart);
   }
   .talk__play svg {
@@ -294,7 +294,7 @@ const stops = talks.map((talk, index) => {
     border: 1px solid var(--line-soft);
     border-radius: 8px;
     object-fit: cover;
-    background: #fff;
+    background: var(--slide-paper);
     transition: border-color 0.2s ease, translate 0.3s var(--ease-quart);
   }
   .talk__chapters a > span {

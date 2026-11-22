@@ -77,7 +77,7 @@ npm run dev -- --background
 | `npm run astro -- dev status` | 查看后台服务状态 |
 | `npm run astro -- dev logs` | 查看开发日志 |
 | `npm run astro -- dev stop` | 停止后台服务 |
-| `npm test` | 运行全文搜索测试 |
+| `npm test` | 运行全文搜索测试和颜色字面量检查 |
 | `npm run test:site` | 构建后检查草稿隔离、搜索索引及章节链接、直播课件、站内链接与静态资源 |
 | `npm run build` | 先用 `astro check` 做类型检查（有提示也算失败），再构建静态网站，输出到 `dist/` |
 | `npm run preview` | 本地预览已构建的网站 |
@@ -90,7 +90,7 @@ npm run build
 npm run test:site
 ```
 
-颜色请使用 [`src/styles/global.css`](src/styles/global.css) 中的配色变量（如 `--ink-2`、`--surface`、`--blue-ink`），不要直接写颜色值，否则深色模式下可能看不清。彩色只用来区分保研阶段：`--tone-prep`（备战）、`--tone-camp`（夏令营）、`--tone-pre`（预推免）、`--tone-tm`（推免与录取），文字用对应的 `-ink` 变量。
+颜色都用 [`src/styles/global.css`](src/styles/global.css) 中的配色变量（如 `--ink-2`、`--surface`、`--blue-ink`），不直接写颜色值，否则深色模式下可能看不清；`npm test` 会检查，规则和例外见 [AGENTS.md](AGENTS.md#颜色)。彩色只用来区分保研阶段：`--tone-prep`（备战）、`--tone-camp`（夏令营）、`--tone-pre`（预推免）、`--tone-tm`（推免与录取），文字用对应的 `-ink` 变量。
 
 ## 项目结构
 
@@ -117,6 +117,7 @@ src/
 scripts/
 ├── talks/build-slides.mjs  # 把课件 PDF 转成网页幻灯片
 ├── search.test.mjs          # 全文搜索的排序、摘要与索引
+├── colors.test.mjs          # 颜色只在 global.css 里定义
 └── site.test.mjs            # 构建产物、草稿隔离与站内链接检查
 public/                     # Logo、课件图片与 PDF 等静态文件
 ```

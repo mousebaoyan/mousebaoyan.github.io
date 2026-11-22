@@ -19,6 +19,12 @@
 
 提交前依次运行 `npm test`、`npm run build`、`npm run test:site`，全部通过。`npm run build` 先跑 `astro check`，类型错误和弃用提示都会让它失败。
 
+## 颜色
+
+- 颜色只在 `src/styles/global.css` 里定义成变量，其他地方都用 `var(--…)`。`npm test` 会扫描 `src/` 下的 `.astro`、`.css`、`.ts`，别处出现十六进制颜色或 `rgb()`、`color()` 这类颜色函数就失败；`red` 这类颜色名检查不到，同样不要写。
+- 随主题变的颜色在浅色和深色两块里各写一份；确实不随主题变的（始终深色的区域、课件白底、打印）只写在 `:root`，深色模式不覆盖。半透明的白色用 `color-mix(in srgb, var(--on-dark-strong) N%, transparent)`。
+- 例外只有 `<meta name="theme-color">` 的取值（读不到 CSS 变量，改 `--bg` 时一起改）。
+
 ## 工作方式
 
 - 直接提交到 `main`，不开分支和 PR。推送后马上发布到线上（只改文档的不发布，见 [README · 部署](README.md#部署)），所以提交前一定跑完上面的检查。

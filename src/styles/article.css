@@ -524,7 +524,7 @@
 }
 @media print {
   .experience-prose {
-    color: #000;
+    color: var(--print-ink);
     font-size: 11pt;
     line-height: 1.7;
   }

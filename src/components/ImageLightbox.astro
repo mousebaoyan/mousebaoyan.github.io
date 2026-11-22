@@ -26,8 +26,8 @@
     margin: 0;
     padding: 0;
     border: 0;
-    background: rgba(15, 18, 24, 0.92);
-    color: #fff;
+    background: var(--viewer-bg);
+    color: var(--on-dark-strong);
     overflow: hidden;
   }
   .image-viewer[open] {
@@ -46,7 +46,7 @@
     padding: max(16px, env(safe-area-inset-top)) 24px 16px;
   }
   .image-viewer__toolbar h2 {
-    color: #fff;
+    color: var(--on-dark-strong);
     font-size: 15px;
     font-weight: 500;
     line-height: 1.5;
@@ -63,17 +63,17 @@
     min-width: 44px;
     min-height: 44px;
     padding: 10px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid color-mix(in srgb, var(--on-dark-strong) 25%, transparent);
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    background: color-mix(in srgb, var(--on-dark-strong) 8%, transparent);
+    color: var(--on-dark-strong);
     font: inherit;
     font-size: 13px;
     cursor: pointer;
   }
   @media (hover: hover) {
     .image-viewer button:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: color-mix(in srgb, var(--on-dark-strong) 16%, transparent);
     }
   }
   .image-viewer button:disabled {
@@ -81,7 +81,7 @@
     cursor: default;
   }
   .image-viewer button:focus-visible {
-    outline: 2px solid #a9d1ff;
+    outline: 2px solid var(--viewer-focus);
     outline-offset: 3px;
   }
   .image-viewer .image-viewer__close {
@@ -120,7 +120,7 @@
     cursor: zoom-out;
   }
   .image-viewer__status {
-    color: #d1d6df;
+    color: var(--viewer-ink);
     font-size: 14px;
     line-height: 1.7;
     text-align: center;
@@ -130,8 +130,8 @@
   }
   /* 看图层始终是深色，选中文字时用深蓝底白字 */
   .image-viewer ::selection {
-    background: rgba(41, 151, 255, 0.45);
-    color: #fff;
+    background: var(--selection-on-dark);
+    color: var(--on-dark-strong);
   }
   .image-viewer button {
     -webkit-user-select: none;
@@ -143,7 +143,7 @@
     padding: 16px 24px max(20px, env(safe-area-inset-bottom));
     overflow: auto;
     text-align: center;
-    color: #d1d6df;
+    color: var(--viewer-ink);
     font-size: 13px;
     line-height: 1.7;
     overflow-wrap: anywhere;

@@ -105,7 +105,7 @@ const others = talks.filter((talk) => talk !== latest);
     overflow: hidden;
     border: 1px solid var(--line-soft);
     border-radius: 14px;
-    background: #fff;
+    background: var(--slide-paper);
   }
   .feature__cover img {
     width: 100%;
@@ -126,7 +126,7 @@ const others = talks.filter((talk) => talk !== latest);
     border-radius: 50%;
     background: var(--ink);
     color: var(--on-ink);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    box-shadow: var(--shadow-play);
     transition: transform 0.3s var(--ease-quart);
   }
   .feature__play svg {
@@ -208,7 +208,7 @@ const others = talks.filter((talk) => talk !== latest);
     border: 1px solid var(--line-soft);
     border-radius: 8px;
     object-fit: cover;
-    background: #fff;
+    background: var(--slide-paper);
   }
   :global(:root[data-theme="dark"]) img.past__thumb {
     filter: brightness(0.9);

@@ -6,7 +6,7 @@
     "node": ">=22.19.0"
   },
   "scripts": {
-    "test": "node --test scripts/search.test.mjs",
+    "test": "node --test scripts/search.test.mjs scripts/colors.test.mjs",
     "dev": "astro dev",
     "build": "astro check --minimumFailingSeverity hint && astro build",
     "preview": "astro preview",

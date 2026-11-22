@@ -31,16 +31,10 @@ const { size = 20 } = Astro.props;
 
 <style>
   .forum-mark { flex: none; }
-  .forum-mark__sun-top { stop-color: #f9cda8; }
-  .forum-mark__sun-bottom { stop-color: #ef9466; }
-  .forum-mark__body { fill: #fffaf2; stroke: #2f403d; }
-  .forum-mark__blush { fill: #f6b48c; }
-  .forum-mark__ink { fill: #2f403d; }
-  .forum-mark__shore { stroke: #2f403d; }
-  :global(:root[data-theme="dark"]) .forum-mark__sun-top { stop-color: #e6a982; }
-  :global(:root[data-theme="dark"]) .forum-mark__sun-bottom { stop-color: #c4764f; }
-  :global(:root[data-theme="dark"]) .forum-mark__body { fill: #2b3331; stroke: #e9e2d3; }
-  :global(:root[data-theme="dark"]) .forum-mark__blush { fill: #c98863; }
-  :global(:root[data-theme="dark"]) .forum-mark__ink { fill: #e9e2d3; }
-  :global(:root[data-theme="dark"]) .forum-mark__shore { stroke: #e9e2d3; }
+  .forum-mark__sun-top { stop-color: var(--forum-mark-sun-top); }
+  .forum-mark__sun-bottom { stop-color: var(--forum-mark-sun-bottom); }
+  .forum-mark__body { fill: var(--forum-mark-body); stroke: var(--forum-mark-ink); }
+  .forum-mark__blush { fill: var(--forum-mark-blush); }
+  .forum-mark__ink { fill: var(--forum-mark-ink); }
+  .forum-mark__shore { stroke: var(--forum-mark-ink); }
 </style>
