@@ -67,6 +67,10 @@
   --forum: #2b7a6b;
   --forum-ink: #23716a;
   --forum-soft: #e3f0ec;
+  /* —— 鼠钟的主色：陶土，与鼠钟页面一致 —— */
+  --clock: #b5562f;
+  --clock-ink: #8e4c32;
+  --clock-soft: #fbe9e2;
   /* Forum logo, same palette as the forum itself */
   --forum-mark-sun-top: #f9cda8;
   --forum-mark-sun-bottom: #ef9466;
@@ -188,6 +192,9 @@
   --forum: #2e8070;
   --forum-ink: #7cc4b8;
   --forum-soft: rgba(46, 128, 112, 0.22);
+  --clock: #c4704a;
+  --clock-ink: #ffb59a;
+  --clock-soft: rgba(181, 86, 47, 0.22);
   --forum-mark-sun-top: #e6a982;
   --forum-mark-sun-bottom: #c4764f;
   --forum-mark-body: #2b3331;

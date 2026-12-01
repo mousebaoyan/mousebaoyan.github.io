@@ -1,5 +1,5 @@
 ---
-import { site, navLinks, forum, qqGroups } from "../site.config";
+import { site, navLinks, forum, clock, qqGroups } from "../site.config";
 import logo from "../assets/logo-96.webp?inline";
 const year = new Date().getFullYear();
 ---
@@ -27,6 +27,7 @@ const year = new Date().getFullYear();
             ))
           }
           <li><a href={forum.url}>{forum.name}论坛</a></li>
+          <li><a href={clock.url}>{clock.name}截止提醒</a></li>
         </ul>
       </nav>
 

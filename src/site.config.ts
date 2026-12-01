@@ -40,6 +40,12 @@ export const forum = {
   toolsUrl: "https://bbs.mousebaoyan.cn/b/tools",
 };
 
+// 鼠钟 —— 各学院保研通知的截止提醒；导航、首页保研日历、页脚和公告共用
+export const clock = {
+  name: "鼠钟",
+  url: "https://ddl.mousebaoyan.cn",
+};
+
 // 导航链接 —— Nav 与页脚共用
 export const navLinks = [
   { href: "/", label: "首页" },
@@ -52,15 +58,15 @@ export const navLinks = [
 // 站点公告 —— 首次访问时弹出，读过后只在导航栏铃铛里查看
 // 更新内容时一并修改 id，所有人会重新看到弹窗；撤下公告时改为 null
 export const notice = {
-  id: "2026-10-15-forum",
-  date: "2026-10-15",
-  status: "鼠洞已上线",
-  title: `鼠群论坛「${forum.name}」上线了`,
+  id: "2026-12-01-clock",
+  date: "2026-12-01",
+  status: "鼠钟已上线",
+  title: `保研截止提醒「${clock.name}」上线了`,
   paragraphs: [
-    `${forum.name}是鼠群自己的论坛，地址 bbs.mousebaoyan.cn。群里聊过的问题和经验容易被消息冲走，发在论坛上可以长期保存，也方便搜索。`,
-    "论坛设有保研问答、经验分享、院校交流等版块，所有人都可以浏览；发帖和回复需要登录，仅限鼠群成员，使用 QQ 号登录。",
-    "对网站和论坛的意见建议，欢迎发到论坛的「反馈建议」版块。",
+    `${clock.name}自动收集各高校学院官网的保研通知，包括夏令营、预推免、九推和冬令营，整理出报名时间和要点，每项都附原文链接，地址 ddl.mousebaoyan.cn。`,
+    "所有人都可以浏览项目总表、院校清单和项目详情；订阅截止提醒、关注学院、记录报名进度需要登录，仅限鼠群成员，用鼠洞账号登录。",
+    "通知由程序整理，难免有错，一切以学院官网的原文为准；发现错误可以在项目页反馈。",
   ],
-  action: { label: `前往${forum.name}`, href: forum.url },
+  action: { label: `前往${clock.name}`, href: clock.url },
   signature: "鼠群管理组",
 };

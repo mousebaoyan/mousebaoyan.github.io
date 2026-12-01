@@ -1,5 +1,6 @@
 ---
 import { phases, milestones, activitySpans, monthStarts, phaseSpans, yearPosition } from "../../data/calendar";
+import { clock } from "../../site.config";
 
 // 构建时先按构建日期渲染一次，页面打开时由下方内联脚本按访问者的日期校正
 const now = new Date();
@@ -24,6 +25,7 @@ const lanes = activitySpans(year);
   <div class="cal__head">
     <h2 class="cal__title display" id="calendar-title">保研日历</h2>
     <p class="cal__date"><span data-cal-year>{year}</span> 年，今天是 <time data-cal-today>{now.getMonth() + 1} 月 {now.getDate()} 日</time></p>
+    <p class="cal__clock">各学院具体的报名时间和截止，到<a href={clock.url}>{clock.name}</a>查看，订阅后到期前提醒</p>
   </div>
 
   <div class="cal__track" style={`--today-at: ${today.toFixed(4)}`} data-late={today > 0.9 ? "" : undefined}>
@@ -262,6 +264,18 @@ const lanes = activitySpans(year);
     color: var(--ink-2);
     font-size: 16px;
     font-variant-numeric: tabular-nums;
+  }
+  .cal__clock {
+    flex-basis: 100%;
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+  .cal__clock a {
+    margin: 0 2px;
+    color: var(--clock-ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   /* 阶段详情放在浅灰托盘里，与时间轴分开；顶端小尖角指向选中的阶段 */
   .cal__panels {
