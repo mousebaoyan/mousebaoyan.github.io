@@ -22,7 +22,7 @@ export interface Phase {
 export const phases: Phase[] = [
   {
     id: "start", name: "起步", start: "01-01", range: "1–2 月", tone: "prep", cohort: 0,
-    keywords: ["起步", "规划", "推免政策", "排名"],
+    keywords: ["起步", "规划", "推免政策", "排名", "冬令营"],
     goal: "了解保研，补齐短板",
     todo: [
       "弄清本校推免政策和自己的排名位置",
@@ -59,7 +59,7 @@ export const phases: Phase[] = [
       "参营的同时继续联系导师，4–6 月是套磁最集中的时候",
     ],
     links: [
-      { label: "CS 保研 DDL", href: "/resources/cs-baoyan-ddl/" },
+      { label: "鼠钟 保研截止提醒", href: "/resources/mouseclock/" },
       { label: "夏令营报名自动填表助手", href: "/resources/summer-camp-autofill/" },
       { label: "星空的直播：面试准备", href: "/talks/2024-05/#xingkong-11" },
     ],
@@ -75,13 +75,13 @@ export const phases: Phase[] = [
       "留意本校推免资格的最终评定",
     ],
     links: [
-      { label: "CS 保研 DDL", href: "/resources/cs-baoyan-ddl/" },
+      { label: "鼠钟 保研截止提醒", href: "/resources/mouseclock/" },
       { label: "Cyan 的课件：夏令营与预推免", href: "/talks/2026-05/#cyan-6" },
     ],
   },
   {
     id: "tm", name: "推免系统", start: "09-18", range: "9 月下旬–10 月中旬", tone: "tm", cohort: 0,
-    keywords: ["推免系统", "志愿", "补录"],
+    keywords: ["推免系统", "志愿", "补录", "九推"],
     goal: "填报志愿，确认录取",
     todo: [
       "三个平行志愿，提交后 48 小时内不能修改",
@@ -95,7 +95,7 @@ export const phases: Phase[] = [
   },
   {
     id: "next", name: "新一届", start: "10-21", range: "10 月下旬–12 月", tone: "prep", cohort: 1,
-    keywords: [],
+    keywords: ["冬令营"],
     goal: "下一届开始准备",
     todo: [
       "读几篇经验帖，了解完整的流程",

@@ -92,13 +92,13 @@ import { notice } from "../site.config";
     dialog.addEventListener("close", () => {
       document.documentElement.style.overflow = previousOverflow;
       opener?.focus({ preventScroll: true });
-      try { sessionStorage.setItem(key, id); } catch { /* 无法存储时每页都会弹出 */ }
+      try { localStorage.setItem(key, id); } catch { /* 无法存储时每页都会弹出 */ }
     });
     document.querySelectorAll("[data-notice-open]").forEach((button) => button.addEventListener("click", open));
 
-    // 每次打开网站弹出一次，站内翻页不再重复弹出
+    // 每台设备只弹出一次，关掉后不再弹出；换了公告（id 不同）再弹
     let seen = false;
-    try { seen = sessionStorage.getItem(key) === id; } catch { /* 视为未读 */ }
+    try { seen = localStorage.getItem(key) === id; } catch { /* 视为未读 */ }
     if (!seen) open();
   }
 </script>
