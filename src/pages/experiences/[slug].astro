@@ -8,6 +8,7 @@ import ArticleTables from "../../components/ArticleTables.astro";
 import ForumPrompt from "../../components/ForumPrompt.astro";
 import { getPublishedExperiences, readingStats, shortDate, splitSchool } from "../../lib/experiences";
 import { repeatsTitle } from "../../lib/search-index";
+import { qqGroups } from "../../site.config";
 import "../../styles/article.css";
 
 export async function getStaticPaths() {
@@ -71,6 +72,11 @@ const { from, major: subject } = splitSchool(exp.data.school);
             </div>
           )}
         </header>
+
+        <aside class="article-context-note" aria-label="社群说明">
+          本文是群友的个人经历与写作时的社群记录。当前「{qqGroups[0].name}」面向全体计算机及相关方向保研同学；「{qqGroups[1].name}」仅面向四非院校同学。985、211 等院校同学请加入「{qqGroups[0].name}」，四非同学可以两个群都加入。
+          <a href="/join/">查看当前双群指引</a>
+        </aside>
 
         <div class="experience-prose" data-duplicate-title={hasDuplicateTitle || undefined} data-source-note={hasSourceNote || undefined}>
           <Content />
@@ -299,6 +305,22 @@ const { from, major: subject } = splitSchool(exp.data.school);
     line-height: 1.85;
     letter-spacing: 0;
   }
+  .article-context-note {
+    margin-bottom: 28px;
+    padding: 16px 20px;
+    border: 1px solid var(--line-soft);
+    border-radius: 12px;
+    background: var(--bg-grey);
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+  .article-context-note a {
+    color: var(--blue-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
   .article-byline {
     display: flex;
     align-items: center;
@@ -420,6 +442,9 @@ const { from, major: subject } = splitSchool(exp.data.school);
       font-size: 15px;
       margin-top: 16px;
     }
+    .article-context-note {
+      padding: 14px 16px;
+    }
     .article-byline {
       margin-block: 22px;
     }
@@ -479,6 +504,15 @@ const { from, major: subject } = splitSchool(exp.data.school);
     }
   }
   @media print {
+    .article-context-note {
+      break-inside: avoid;
+      background: transparent;
+      color: var(--print-ink);
+      font-size: 10pt;
+    }
+    .article-context-note a {
+      color: var(--print-ink);
+    }
     .reading-page {
       max-width: none;
       padding: 0;

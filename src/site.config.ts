@@ -1,29 +1,29 @@
 // 站点全局配置 —— 集中放置易变信息，后续维护只改这里
 export const site = {
   url: "https://mousebaoyan.cn",
-  name: "四非保研鼠群",
+  name: "计算机保研鼠群",
   shortName: "保研鼠群",
   tagline: "计算机保研信息与经验交流",
   description:
-    "四非院校同学的计算机保研信息站：招生信息、实用资源、经验贴与直播回放",
+    "计算机及相关方向同学的保研信息与互助社区：保研日历、实用资源、群友经验与直播回放",
   // 首页展示的群人数，人数变化时改这里
   memberCount: "1000+",
 };
 
-// 鼠群 QQ 群 —— 优先加一群，一群满了再加二群
+// QQ groups are ordered by audience: open community, then the dedicated community.
 export const qqGroups = [
   {
-    label: "一群",
-    number: "742203503",
-    name: "四非计算机保研群(一)",
-    joinUrl: "https://qm.qq.com/q/20geYjRZlq",
-  },
-  {
-    label: "二群",
+    label: "面向全体同学",
     number: "832060453",
-    name: "四非计算机保研群(二)",
+    name: "计算机保研鼠群",
     joinUrl:
       "https://qun.qq.com/universal-share/share?ac=1&authKey=hLBR7ahTMLL7dYZ1c1wWuoyC7Ic%2FI9mCTgIm7gb2wOyyz3ytDUYifEd8mVMgKj2s&busi_data=eyJncm91cENvZGUiOiI4MzIwNjA0NTMiLCJ0b2tlbiI6Im1hTktnbjRYSjJqRzJ2blFzSWF0SnR0emFWS0hKZmZYWjRIUmN3YVVJQXB1aG5lbGdMOGtJWVdZbTM0VFJON0IiLCJ1aW4iOiIxMjQwODQwMDc2In0%3D&data=d3fE0eXph07S3dC9rQhZt1ShYIsMKtOUB0GKrHyS7nlAXgqll75UyJMcU6SRHonRDfdoK13LXznPXBd1l46ZQA&svctype=4&tempid=h5_group_info",
+  },
+  {
+    label: "仅面向四非同学",
+    number: "742203503",
+    name: "四非计算机保研鼠群",
+    joinUrl: "https://qm.qq.com/q/20geYjRZlq",
   },
 ];
 

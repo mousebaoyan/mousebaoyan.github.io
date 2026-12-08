@@ -2,11 +2,6 @@
 import { getPublishedExperiences, splitSchool } from "../../lib/experiences";
 
 const experiences = await getPublishedExperiences();
-// 按本科院校类型分组，画成从左侧出发、连到各自录取去向的路线图
-// 「双非」指非 985/211 的双一流院校，投稿里也常写作「双一流」；「四非」则不是双一流
-const GROUPS = ["四非", "双非"];
-const groupOf = (school: string) =>
-  /四非|非双一流/.test(school) ? "四非" : /双非|双一流/.test(school) ? "双非" : "其他";
 // 优先展示 featured 的文章，再按日期补足
 const picked = [...experiences]
   .sort((a, b) => Number(b.data.featured) - Number(a.data.featured))
@@ -14,20 +9,10 @@ const picked = [...experiences]
 const routes = picked.map((entry) => ({
   id: entry.id,
   author: entry.data.author,
-  group: groupOf(entry.data.school),
   ...splitSchool(entry.data.school),
   target: entry.data.target,
   direction: entry.data.major,
 }));
-const groups = [...GROUPS, "其他"]
-  .map((name) => ({ name, routes: routes.filter((route) => route.group === name) }))
-  .filter((group) => group.routes.length > 0);
-let row = 1;
-const placed = groups.map((group) => {
-  const start = row;
-  row += group.routes.length;
-  return { ...group, start };
-});
 ---
 
 {routes.length > 0 && (
@@ -44,27 +29,22 @@ const placed = groups.map((group) => {
 
       <div class="map" data-route-map>
         <svg class="map__lines" aria-hidden="true"></svg>
-        {placed.map((group) => (
-          <>
-            <div class="map__group" data-group={group.name} style={`grid-row: ${group.start} / span ${group.routes.length}`}>
-              <span class="map__node"></span>
-              <span class="map__group-name">{group.name}</span>
-              <span class="map__group-count">{group.routes.length} 人</span>
-            </div>
-            {group.routes.map((route, index) => (
-              <a class="map__route" href={`/experiences/${route.id}/`} data-from={group.name}
-                style={`grid-row: ${group.start + index}`}>
-                <span class="map__top">
-                  <span class="map__target">{route.target}</span>
-                  {route.direction && <span class="map__direction">{route.direction}</span>}
-                </span>
-                <span class="map__detail">
-                  <span>{route.author}</span>
-                  <span>本科 {route.from}{route.major && ` ${route.major}`}</span>
-                </span>
-              </a>
-            ))}
-          </>
+        <div class="map__origin" style={`grid-row: 1 / span ${routes.length}`}>
+          <span class="map__node"></span>
+          <span class="map__origin-name">群友</span>
+          <span class="map__origin-count">{routes.length} 人</span>
+        </div>
+        {routes.map((route, index) => (
+          <a class="map__route" href={`/experiences/${route.id}/`} style={`grid-row: ${index + 1}`}>
+            <span class="map__top">
+              <span class="map__target">{route.target}</span>
+              {route.direction && <span class="map__direction">{route.direction}</span>}
+            </span>
+            <span class="map__detail">
+              <span>{route.author}</span>
+              <span>本科 {route.from}{route.major && ` ${route.major}`}</span>
+            </span>
+          </a>
         ))}
       </div>
     </div>
@@ -72,7 +52,7 @@ const placed = groups.map((group) => {
 )}
 
 <script>
-  // 路线：从本科类型的圆点画一条曲线到每条录取去向，随布局变化重画
+  // The shared origin connects all routes regardless of undergraduate background.
   const map = document.querySelector<HTMLElement>("[data-route-map]");
   if (map) {
     const svg = map.querySelector<SVGSVGElement>(".map__lines")!;
@@ -80,23 +60,18 @@ const placed = groups.map((group) => {
     const routes = [...map.querySelectorAll<HTMLAnchorElement>(".map__route")];
     const paths = routes.map(() => svg.appendChild(document.createElementNS(NS, "path")));
     const ends = routes.map(() => svg.appendChild(document.createElementNS(NS, "circle")));
-    // 「四非」的路线用标志里的朝阳橙
-    routes.forEach((route, index) => {
-      paths[index].dataset.from = route.dataset.from;
-      ends[index].dataset.from = route.dataset.from;
-    });
+    const origin = map.querySelector<HTMLElement>(".map__origin")!;
     const draw = () => {
       const box = svg.getBoundingClientRect();
       if (!box.width) return;
       svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+      const node = origin.querySelector(".map__node")!.getBoundingClientRect();
+      const label = Math.max(...[...origin.querySelectorAll(".map__origin-name, .map__origin-count")].map((el) => el.getBoundingClientRect().right));
+      // Start beyond the label so curves do not overlap the origin text.
+      const x1 = label - box.left + 12;
+      const y1 = node.top + node.height / 2 - box.top;
       routes.forEach((route, index) => {
-        const group = map.querySelector(`[data-group="${route.dataset.from}"]`)!;
-        const node = group.querySelector(".map__node")!.getBoundingClientRect();
-        const label = Math.max(...[...group.querySelectorAll(".map__group-name, .map__group-count")].map((el) => el.getBoundingClientRect().right));
         const target = route.querySelector(".map__target")!.getBoundingClientRect();
-        // 曲线从组名右侧出发，不压住文字
-        const x1 = label - box.left + 12;
-        const y1 = node.top + node.height / 2 - box.top;
         const y2 = target.top + target.height / 2 - box.top;
         const x2 = box.width;
         const bend = (x2 - x1) * 0.5;
@@ -148,7 +123,7 @@ const placed = groups.map((group) => {
     grid-column: 2;
   }
 
-  /* —— 路线图：左列本科类型，中间曲线，右列录取去向 —— */
+  /* The middle column leaves room for curves from the shared origin. */
   .map {
     position: relative;
     display: grid;
@@ -169,22 +144,15 @@ const placed = groups.map((group) => {
   }
   .map__lines :global(path) {
     fill: none;
-    stroke: var(--line-strong);
-    stroke-width: 1.5;
+    stroke: var(--sun-strong);
+    stroke-width: 2;
     transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
   }
   .map__lines :global(circle) {
     fill: var(--bg);
-    stroke: var(--line-strong);
+    stroke: var(--sun-strong);
     stroke-width: 1.5;
     transition: fill 0.25s ease, stroke 0.25s ease, opacity 0.25s ease;
-  }
-  .map__lines :global(path[data-from="四非"]) {
-    stroke: var(--sun-strong);
-    stroke-width: 2;
-  }
-  .map__lines :global(circle[data-from="四非"]) {
-    stroke: var(--sun-strong);
   }
   .map[data-focus] .map__lines :global(:is(path, circle):not([data-on])) {
     opacity: 0.3;
@@ -197,7 +165,7 @@ const placed = groups.map((group) => {
     fill: var(--ink);
     stroke: var(--ink);
   }
-  .map__group {
+  .map__origin {
     grid-column: 1;
     display: grid;
     grid-template-columns: auto 1fr;
@@ -211,20 +179,16 @@ const placed = groups.map((group) => {
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: var(--ink);
-    box-shadow: 0 0 0 5px var(--bg-grey);
-  }
-  .map__group[data-group="四非"] .map__node {
     background: var(--sun-strong);
     box-shadow: 0 0 0 5px color-mix(in srgb, var(--sun) 35%, var(--bg));
   }
-  .map__group-name {
+  .map__origin-name {
     font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.2;
   }
-  .map__group-count {
+  .map__origin-count {
     color: var(--ink-3);
     font-size: 13px;
   }
@@ -281,7 +245,7 @@ const placed = groups.map((group) => {
     color: var(--ink-1);
   }
 
-  /* 手机：不画曲线，本科类型作为小标题 */
+  /* On mobile the shared origin becomes a heading above the route cards. */
   @media (max-width: 760px) {
     .map {
       grid-template-columns: minmax(0, 1fr);
@@ -289,27 +253,23 @@ const placed = groups.map((group) => {
     .map__lines {
       display: none;
     }
-    .map__group,
+    .map__origin,
     .map__route {
       grid-column: 1;
       grid-row: auto !important;
     }
-    .map__group {
-      margin-top: 18px;
+    .map__origin {
       padding-bottom: 4px;
-    }
-    .map__group:first-of-type {
-      margin-top: 0;
     }
     .map__node {
       width: 10px;
       height: 10px;
       box-shadow: 0 0 0 4px var(--bg-grey);
     }
-    .map__group-name {
+    .map__origin-name {
       font-size: 18px;
     }
-    .map__group-count {
+    .map__origin-count {
       grid-row: 1;
       grid-column: 3;
       align-self: center;

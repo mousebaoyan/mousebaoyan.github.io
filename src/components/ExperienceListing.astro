@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ExperienceCard from "./ExperienceCard.astro";
 import PageHeader from "./PageHeader.astro";
 import Pagination from "./Pagination.astro";
-import { forum } from "../site.config";
+import { forum, site } from "../site.config";
 
 interface Props {
   experiences: CollectionEntry<"experiences">[];
@@ -16,7 +16,7 @@ const { experiences, total, currentPage, totalPages } = Astro.props;
 ---
 
 <BaseLayout
-  title={currentPage === 1 ? "保研经验 — 四非保研鼠群" : `保研经验 · 第 ${currentPage} 页 — 四非保研鼠群`}
+  title={currentPage === 1 ? `保研经验 — ${site.name}` : `保研经验 · 第 ${currentPage} 页 — ${site.name}`}
   description="群友的计算机保研经历：个人背景、院校选择与面试经验"
 >
   <div class="container">

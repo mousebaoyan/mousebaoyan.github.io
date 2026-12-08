@@ -417,6 +417,9 @@ const isActive = (href: string) =>
   /* 小屏手机上四个按钮收紧一些，给站名留出位置 */
   @media (max-width: 400px) {
     .nav__bar { gap: 8px; }
+    .nav__brand { min-width: 0; font-size: 14px; }
+    .nav__brand-text { white-space: normal; line-height: 1.4; }
+    .nav__logo { flex-shrink: 0; }
     .nav__actions { gap: 4px; }
     .nav__icon,
     .nav__app,

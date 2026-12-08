@@ -66,6 +66,7 @@ const fileSize = (href: string) => {
     {decks.length > 0 && (
       <section class="talk__slides" id="slides" aria-labelledby="slides-title">
         <h2 class="talk__section-title" id="slides-title">课件</h2>
+        <p class="talk__archive-note">课件为往期原始存档，群名与加群方式已更新，<a href="/join/">查看当前双群指引</a></p>
         {decks.map((deck) => {
           const downloads = [
             { href: deckPdf(talk, deck), format: "PDF" },
@@ -212,6 +213,17 @@ const fileSize = (href: string) => {
   .talk__section-title {
     font-size: clamp(1.5rem, 2.6vw, 1.85rem);
     letter-spacing: -0.025em;
+  }
+  .talk__archive-note {
+    margin-top: 12px;
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .talk__archive-note a {
+    color: var(--blue-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .talk__deck {
     margin-top: 20px;

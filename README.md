@@ -1,8 +1,9 @@
 <div align="center">
-  <img src="public/logo.jpg" alt="四非保研鼠群标志" width="88" height="88" />
-  <h1>四非保研鼠群</h1>
+  <img src="public/logo.jpg" alt="计算机保研鼠群标志" width="88" height="88" />
+  <h1>计算机保研鼠群</h1>
   <p>计算机保研信息 · 保研资源 · 经验分享</p>
-  <p>面向四非院校计算机相关专业同学的信息交流与互助网站。</p>
+  <p>计算机及相关方向同学的保研信息与互助网站。
+  <br />鼠群从四非同学的保研互助出发，如今扩展为面向全体计算机及相关方向保研同学的开放社区。</p>
   <p>
     <a href="https://mousebaoyan.cn/">访问网站</a> ·
     <a href="https://mousebaoyan.cn/resources/">保研资源</a> ·
@@ -38,14 +39,14 @@
 
 ## 加入鼠群
 
-**QQ 一群：`742203503`** · [打开一群入群链接](https://qm.qq.com/q/20geYjRZlq)
+**计算机保研鼠群 · 面向全体同学：`832060453`** · [打开 QQ 加群链接](https://qun.qq.com/universal-share/share?ac=1&authKey=hLBR7ahTMLL7dYZ1c1wWuoyC7Ic%2FI9mCTgIm7gb2wOyyz3ytDUYifEd8mVMgKj2s&busi_data=eyJncm91cENvZGUiOiI4MzIwNjA0NTMiLCJ0b2tlbiI6Im1hTktnbjRYSjJqRzJ2blFzSWF0SnR0emFWS0hKZmZYWjRIUmN3YVVJQXB1aG5lbGdMOGtJWVdZbTM0VFJON0IiLCJ1aW4iOiIxMjQwODQwMDc2In0%3D&data=d3fE0eXph07S3dC9rQhZt1ShYIsMKtOUB0GKrHyS7nlAXgqll75UyJMcU6SRHonRDfdoK13LXznPXBd1l46ZQA&svctype=4&tempid=h5_group_info)
 
-**QQ 二群：`832060453`** · [打开二群入群链接](https://qun.qq.com/universal-share/share?ac=1&authKey=hLBR7ahTMLL7dYZ1c1wWuoyC7Ic%2FI9mCTgIm7gb2wOyyz3ytDUYifEd8mVMgKj2s&busi_data=eyJncm91cENvZGUiOiI4MzIwNjA0NTMiLCJ0b2tlbiI6Im1hTktnbjRYSjJqRzJ2blFzSWF0SnR0emFWS0hKZmZYWjRIUmN3YVVJQXB1aG5lbGdMOGtJWVdZbTM0VFJON0IiLCJ1aW4iOiIxMjQwODQwMDc2In0%3D&data=d3fE0eXph07S3dC9rQhZt1ShYIsMKtOUB0GKrHyS7nlAXgqll75UyJMcU6SRHonRDfdoK13LXznPXBd1l46ZQA&svctype=4&tempid=h5_group_info)
+**四非计算机保研鼠群 · 仅面向四非同学：`742203503`** · [打开 QQ 加群链接](https://qm.qq.com/q/20geYjRZlq)
 
-优先加一群，一群满了再加二群。[查看入群指南](https://mousebaoyan.cn/join/)
+「计算机保研鼠群」面向全体计算机及相关方向保研同学；「四非计算机保研鼠群」仅面向四非院校计算机及相关方向保研同学。985、211、双一流等院校同学请加入「计算机保研鼠群」，四非同学可以两个群都加入。[查看入群指南](https://mousebaoyan.cn/join/)
 
-- **入群范围**：面向四非院校的计算机相关专业同学，不限制年级，已保研的同学也可以加入。
-- **申请信息**：请提供年级和本科院校。
+- **年级范围**：两个群都不限年级，已保研的同学也欢迎加入。
+- **申请信息**：请提供年级和本科院校，「计算机保研鼠群」欢迎各本科院校同学。
 - **交流规则**：友好交流、尊重他人，禁止广告与无关链接。
 - **费用说明**：入群和日常交流免费。鼠群不提供付费辅导。群友以个人名义提供的付费服务与鼠群无关。
 
@@ -146,7 +147,7 @@ public/                     # Logo、课件图片与 PDF 等静态文件
 | `featured` | 布尔，可选 | 是否在首页优先展示，默认 `false` |
 | `draft` | 布尔，可选 | 是否为草稿；不展示且不生成详情页，默认 `false` |
 
-首页「大家去了哪」路线图最多展示 8 篇非草稿经验贴（优先 `featured: true`，再按日期补足），按 `school` 中的院校类型分为四非和双非两组（双非即非 985/211 的双一流院校，写作「双一流」的也归入双非）。`school` 请写作「学校 · 专业」，页面会拆开显示。列表每页 6 篇，可在 [`src/lib/experiences.ts`](src/lib/experiences.ts) 中调整；第二页起使用 `/experiences/page/2/` 等独立地址。
+首页「大家去了哪」路线图最多展示 8 篇非草稿经验贴（优先 `featured: true`，再按日期补足），所有路线从共同的「群友」节点连向各自录取去向，人数为展示的路线条数，不按本科院校类型分组；每条路线保留作者的本科背景。`school` 请写作「学校 · 专业」，页面会拆开显示。列表每页 6 篇，可在 [`src/lib/experiences.ts`](src/lib/experiences.ts) 中调整；第二页起使用 `/experiences/page/2/` 等独立地址。
 
 </details>
 
@@ -196,13 +197,13 @@ node scripts/talks/build-slides.mjs <课件.pdf> <直播文件名> <课件 id>
 # 例如：node scripts/talks/build-slides.mjs ~/Downloads/课件.pdf 2026-05 cyan
 ```
 
-脚本会生成 `public/talks/<直播>/<课件 id>/` 下每页的高清图与缩略图、可下载的 `<课件 id>.pdf`，以及 `src/data/slides/<直播>--<课件 id>.json`（每页文字，用于替代文本和站内搜索）。再在对应 Markdown 的 `decks` 中填写同一个 `id`。课件页面图片较大，请只提交需要公开的课件。
+脚本会生成 `public/talks/<直播>/<课件 id>/` 下每页的高清图与缩略图、可下载的 `<课件 id>.pdf`，以及 `src/data/slides/<直播>--<课件 id>.json`（每页文字，用于替代文本和站内搜索）。再在对应 Markdown 的 `decks` 中填写同一个 `id`。课件页面图片较大，请只提交需要公开的课件。往期原始课件保留；课件区说明群名与加群方式已更新，并链接到当前双群指引。
 
 </details>
 
 示例文件带有 `draft: true`，复制后请改为 `draft: false` 才会出现在列表中。草稿不会生成详情页；但本仓库公开，草稿源文件仍可在 GitHub 上查看，请勿写入私人信息。
 
-`submission-<Issue 编号>.md` 是早期通过 GitHub Issue 投稿发布的文章，文件名决定页面地址，请勿改名。需要修改时直接编辑这些 Markdown 文件。
+`submission-<Issue 编号>.md` 是早期通过 GitHub Issue 投稿发布的文章，文件名决定页面地址，请勿改名。历史文章的标题、本科背景、标签、摘要和正文保留原样，详情页统一提供当前双群指引，避免将写作时的社群记录误认为当前入群限制。
 
 ## 保研日历
 

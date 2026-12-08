@@ -2,12 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LogoArt from "../components/LogoArt.astro";
 import CopyGroupButton from "../components/CopyGroupButton.astro";
-import { qqGroups, spacedNumber } from "../site.config";
+import { qqGroups, spacedNumber, site } from "../site.config";
 
-const [first, second] = qqGroups;
+const [openGroup, dedicatedGroup] = qqGroups;
 const steps = [
-  { title: "搜索群号", text: `优先在 QQ 中搜索${first.label} ${first.number}，确认群名是“${first.name}”；${first.label}满了再加${second.label} ${second.number}` },
-  { title: "填写申请", text: "申请信息里写明年级和本科院校" },
+  { title: "搜索群聊", text: `在 QQ 中搜索「${openGroup.name}」${openGroup.number}；四非同学可以同时加入「${dedicatedGroup.name}」${dedicatedGroup.number}` },
+  { title: "填写申请", text: `申请信息里写明年级和本科院校，「${openGroup.name}」欢迎各本科院校同学` },
   { title: "等待审核", text: "管理员通过后就能参与交流" },
 ];
 const rules = [
@@ -17,29 +17,31 @@ const rules = [
 ];
 ---
 
-<BaseLayout title="加入鼠群 — 四非保研鼠群" description="四非保研鼠群的入群条件、QQ 群号、入群步骤与交流规则">
+<BaseLayout title={`加入鼠群 — ${site.name}`} description="计算机保研社区的双群指引、QQ 群号、入群步骤与交流规则">
   <div class="container">
     <section class="join-hero" aria-labelledby="join-title">
       <div class="join-hero__copy">
         <h1 class="join-hero__title display" id="join-title">加入鼠群</h1>
-        <p class="join-hero__lead">面向四非院校计算机相关专业同学，不限年级，上岸了也欢迎</p>
+        <p class="join-hero__lead">「{openGroup.name}」面向全体计算机及相关方向保研同学；「{dedicatedGroup.name}」仅面向四非院校计算机及相关方向保研同学。两个群都不限年级，上岸了也欢迎</p>
+        <p class="join-hero__lead">985、211、双一流等院校同学请加入「{openGroup.name}」，四非同学可以两个群都加入</p>
 
         <div class="join-hero__qq">
           <div class="join-hero__groups">
             {qqGroups.map((group) => (
               <div class="join-hero__group">
-                <span class="join-hero__label">QQ {group.label}</span>
+                <h2 class="join-hero__name">{group.name}</h2>
+                <span class="join-hero__label">{group.label}</span>
                 <strong class="join-hero__number" aria-label={group.number}>{spacedNumber(group.number)}</strong>
                 <div class="join-hero__actions">
-                  <CopyGroupButton class="btn btn--primary" number={group.number} label={group.label} />
+                  <CopyGroupButton class="btn btn--primary" number={group.number} label={group.name} />
                   <a class="btn btn--secondary" href={group.joinUrl} target="_blank" rel="noopener noreferrer">
-                    打开 QQ 加群<span class="visually-hidden">（新窗口打开）</span>
+                    打开 QQ 加群<span class="visually-hidden">（{group.name}，新窗口打开）</span>
                   </a>
                 </div>
               </div>
             ))}
           </div>
-          <p class="join-hero__status" role="status" data-copy-status>优先加{first.label}，{first.label}满了再加{second.label}；链接打不开时，在 QQ 中搜索群号即可</p>
+          <p class="join-hero__status" role="status" data-copy-status>链接打不开时，在 QQ 中搜索群号即可</p>
         </div>
       </div>
       <div class="join-hero__art">
@@ -116,6 +118,11 @@ const rules = [
   .join-hero__label {
     color: var(--ink-3);
     font-size: 14px;
+  }
+  .join-hero__name {
+    margin-bottom: 6px;
+    font-size: 17px;
+    line-height: 1.5;
   }
   .join-hero__number {
     margin-top: 2px;

@@ -21,7 +21,7 @@ import { groups } from "../data/faq";
       </div>
       {qqGroups.map((group) => (
         <>
-          <span class="faq__contact-label">QQ {group.label}</span>
+          <span class="faq__contact-label">{group.name} · {group.label}</span>
           <strong>{group.number}</strong>
         </>
       ))}

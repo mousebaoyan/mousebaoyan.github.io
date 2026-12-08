@@ -1,6 +1,6 @@
 # AGENTS.md
 
-鼠群官网（mousebaoyan.github.io）是四非计算机保研鼠群的官方网站 [mousebaoyan.cn](https://mousebaoyan.cn)：保研日历、资源、经验、直播回放和常见问题。网站只展示内容，提问、讨论和投稿都在鼠洞。基于 Astro，推送到 `main` 后由 GitHub Pages 自动发布。这份文件是参与开发的规矩和文档索引，人和编码 agent 都适用：前面是官网自己的，末尾是鼠群各项目共用的通用约定。
+鼠群官网（mousebaoyan.github.io）是「计算机保研鼠群」的官方网站 [mousebaoyan.cn](https://mousebaoyan.cn)，面向全体计算机及相关方向保研同学，提供保研日历、资源、经验、直播回放和常见问题。网站只展示内容，提问、讨论和投稿都在鼠洞。基于 Astro，推送到 `main` 后由 GitHub Pages 自动发布。这份文件是参与开发的规矩和文档索引，人和编码 agent 都适用：前面是官网自己的，末尾是鼠群各项目共用的通用约定。
 
 ## 文档索引
 

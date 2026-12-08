@@ -43,11 +43,11 @@ export const groups: Group[] = [
     questions: [
       {
         question: "哪些同学可以加入？有年级限制吗？",
-        answer: "面向四非院校计算机相关专业的同学。不限制年级，已经保研的同学也可以加入交流。",
+        answer: `「${qqGroups[0].name}」（${qqGroups[0].number} · ${qqGroups[0].label}）面向全体计算机及相关方向保研同学；「${qqGroups[1].name}」（${qqGroups[1].number} · ${qqGroups[1].label}）仅面向四非院校计算机及相关方向保研同学。985、211、双一流等院校同学请加入「${qqGroups[0].name}」，四非同学可以两个群都加入。两个群都不限年级，已经保研的同学也欢迎加入交流。`,
       },
       {
         question: "如何加入鼠群？",
-        answer: `优先加${qqGroups[0].label}：在 QQ 中搜索群号 ${qqGroups[0].number}，找到“${qqGroups[0].name}”后申请加入，填写年级和本科院校。${qqGroups[0].label}满了再加${qqGroups[1].label} ${qqGroups[1].number}（“${qqGroups[1].name}”）。下方的入群指南提供群号复制和 QQ 加群链接。`,
+        answer: `在 QQ 中搜索「${qqGroups[0].name}」${qqGroups[0].number}；四非同学可以同时加入「${qqGroups[1].name}」${qqGroups[1].number}。申请时填写年级和本科院校，「${qqGroups[0].name}」欢迎各本科院校同学。下方的入群指南提供群号复制和 QQ 加群链接。`,
         link: { label: "查看入群指南", href: "/join/" },
       },
       {
