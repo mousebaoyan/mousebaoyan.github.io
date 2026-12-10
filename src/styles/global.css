@@ -77,6 +77,14 @@
   --forum-mark-body: #fffaf2;
   --forum-mark-blush: #f6b48c;
   --forum-mark-ink: #2f403d;
+  /* Mouseclock logo, same palette as mouseclock itself */
+  --clock-mark-rim: #b5562f;
+  --clock-mark-face: #fff8f2;
+  --clock-mark-ink: #3b2a23;
+  --clock-mark-fur: #fffdfb;
+  --clock-mark-pink: #f6b48c;
+  --clock-mark-rose: #ec8a72;
+  --clock-mark-eye: #2a1610;
 
   /* —— Illustrations: logo art and page header scenes —— */
   --art-ink: #344242;
@@ -200,6 +208,12 @@
   --forum-mark-body: #2b3331;
   --forum-mark-blush: #c98863;
   --forum-mark-ink: #e9e2d3;
+  --clock-mark-rim: #ffb59a;
+  --clock-mark-face: #2b201c;
+  --clock-mark-ink: #f1dfd9;
+  --clock-mark-fur: #f8ece7;
+  --clock-mark-pink: #f4a88a;
+  --clock-mark-rose: #e07a62;
 
   --art-ink: #b4bdb9;
   --art-sun: #b8785a;
