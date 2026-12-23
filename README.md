@@ -223,6 +223,10 @@ node scripts/talks/build-slides.mjs <课件.pdf> <直播文件名> <课件 id>
 
 [`SiteSearch.astro`](src/components/SiteSearch.astro) 负责弹窗与交互，[`src/lib/search.ts`](src/lib/search.ts) 负责排序和摘要。常见问题与搜索共用数据源，无需维护两份答案。
 
+## 鼠兜用的内容
+
+[`src/pages/app.json.ts`](src/pages/app.json.ts) 在构建时生成 `/app.json`，给安卓 App [鼠兜](https://github.com/mousebaoyan/mousepocket)用：保研日历、关键日期，以及经验、资源、回放和常见问题的列表，数据都来自上面这些文件，不用另外维护。装着旧版 App 的人也在读它，字段只加，不改不删。
+
 ## 部署
 
 推送到 `main` 或手动触发 [网站部署](.github/workflows/deploy.yml) 工作流后，会安装依赖、运行测试、构建网站并部署到 GitHub Pages。只改 README、AGENTS.md、`docs/` 这类不进网站的文件时不部署；文章和资源在 `src/`，课件用 `src/` 里的数据和 `public/` 里的图片与 PDF，改了都照常部署。新触发的部署会取消还在运行的上一次。首次使用需将 **Settings → Pages → Source** 设置为 **GitHub Actions**。

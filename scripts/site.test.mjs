@@ -44,6 +44,24 @@ test("search index contains published content only, with real section targets", 
   }
 });
 
+test("the phone app's list has published content only, with real pages", () => {
+  const app = JSON.parse(readFileSync(join(dist, "app.json"), "utf8"));
+  for (const { collection, slug, published } of content) {
+    const listed = app[collection].some((entry) => entry.url === `/${collection}/${slug}/`);
+    assert.equal(listed, published, `${collection}/${slug}: incorrect visibility in the app`);
+  }
+  for (const { slug, metadata } of content.filter((entry) => entry.collection === "talks" && entry.published)) {
+    const { date } = app.talks.find((talk) => talk.url === `/talks/${slug}/`);
+    assert.equal(date.length, metadata.exactDate === false ? 7 : 10, `${slug}: says a day it doesn't know`);
+  }
+  const links = app.phases.flatMap((phase) => phase.links);
+  for (const { url } of [...app.faq, ...links]) {
+    const { origin, pathname } = new URL(url, "https://mousebaoyan.cn");
+    if (origin !== "https://mousebaoyan.cn") continue;
+    assert.ok(isFile(join(dist, decodeURIComponent(pathname), "index.html")), `Missing page: ${url}`);
+  }
+});
+
 test("published content has detail pages while drafts have no generated route", () => {
   for (const { collection, slug, published } of content) {
     assert.equal(existsSync(join(dist, collection, slug, "index.html")), published, `${collection}/${slug}: incorrect page visibility`);
