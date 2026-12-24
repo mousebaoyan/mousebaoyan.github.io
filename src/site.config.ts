@@ -15,6 +15,7 @@ export const qqGroups = [
   {
     label: "面向全体同学",
     number: "832060453",
+    everyone: true,
     name: "计算机保研鼠群",
     joinUrl:
       "https://qun.qq.com/universal-share/share?ac=1&authKey=hLBR7ahTMLL7dYZ1c1wWuoyC7Ic%2FI9mCTgIm7gb2wOyyz3ytDUYifEd8mVMgKj2s&busi_data=eyJncm91cENvZGUiOiI4MzIwNjA0NTMiLCJ0b2tlbiI6Im1hTktnbjRYSjJqRzJ2blFzSWF0SnR0emFWS0hKZmZYWjRIUmN3YVVJQXB1aG5lbGdMOGtJWVdZbTM0VFJON0IiLCJ1aW4iOiIxMjQwODQwMDc2In0%3D&data=d3fE0eXph07S3dC9rQhZt1ShYIsMKtOUB0GKrHyS7nlAXgqll75UyJMcU6SRHonRDfdoK13LXznPXBd1l46ZQA&svctype=4&tempid=h5_group_info",
@@ -22,6 +23,7 @@ export const qqGroups = [
   {
     label: "仅面向四非同学",
     number: "742203503",
+    everyone: false,
     name: "四非计算机保研鼠群",
     joinUrl: "https://qm.qq.com/q/20geYjRZlq",
   },

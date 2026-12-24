@@ -44,6 +44,22 @@ test("search index contains published content only, with real section targets", 
   }
 });
 
+/** What the phone app refuses to go without (mousepocket, core/Home.kt): of the entries in its lists, and of what they open. */
+const LISTED = {
+  phases: ["id", "name", "start", "range", "goal"],
+  milestones: ["date", "label"],
+  experiences: ["url", "title", "author", "date"],
+  resources: ["url", "title"],
+  talks: ["url", "title", "date"],
+  faq: ["url", "title"],
+  groups: ["name", "number"],
+};
+const OPENED = { experiences: ["title", "author", "date", "html"], resources: ["title", "link", "html"], talks: ["title", "date", "video"] };
+
+function hasAll(entry, fields, where) {
+  for (const field of fields) assert.ok(typeof entry[field] === "string" && entry[field], `${where}: the app needs its ${field}`);
+}
+
 test("the phone app's list has published content only, with real pages", () => {
   const app = JSON.parse(readFileSync(join(dist, "app.json"), "utf8"));
   for (const { collection, slug, published } of content) {
@@ -54,6 +70,21 @@ test("the phone app's list has published content only, with real pages", () => {
     const { date } = app.talks.find((talk) => talk.url === `/talks/${slug}/`);
     assert.equal(date.length, metadata.exactDate === false ? 7 : 10, `${slug}: says a day it doesn't know`);
   }
+  for (const [list, fields] of Object.entries(LISTED)) for (const entry of app[list]) hasAll(entry, fields, `${list} in app.json`);
+  // What it opens is in a file of its own beside each page.
+  for (const [collection, fields] of Object.entries(OPENED)) {
+    for (const { url } of app[collection]) {
+      const body = JSON.parse(readFileSync(join(dist, url.replace(/\/$/, ".json")), "utf8"));
+      hasAll(body, fields, url);
+      for (const deck of body.decks ?? []) {
+        hasAll(deck, ["id", "title"], url);
+        assert.equal(typeof deck.ratio, "number", `${url}: the app needs its slides' shape`);
+        for (const page of deck.pages) hasAll(page, ["thumb", "image"], url);
+        for (const chapter of deck.chapters) assert.ok(chapter.title && Number.isInteger(chapter.page), `${url}: a chapter without its page`);
+      }
+    }
+  }
+  assert.deepEqual(app.groups.map((group) => group.everyone).sort(), [false, true], "The app sends everyone to one of the two groups");
   const links = app.phases.flatMap((phase) => phase.links);
   for (const { url } of [...app.faq, ...links]) {
     const { origin, pathname } = new URL(url, "https://mousebaoyan.cn");

@@ -225,7 +225,7 @@ node scripts/talks/build-slides.mjs <课件.pdf> <直播文件名> <课件 id>
 
 ## 鼠兜用的内容
 
-[`src/pages/app.json.ts`](src/pages/app.json.ts) 在构建时生成 `/app.json`，给安卓 App [鼠兜](https://github.com/mousebaoyan/mousepocket)用：保研日历、关键日期，以及经验、资源、回放和常见问题的列表，数据都来自上面这些文件，不用另外维护。装着旧版 App 的人也在读它，字段只加，不改不删。
+[`src/pages/app.json.ts`](src/pages/app.json.ts) 在构建时生成 `/app.json`，给安卓 App [鼠兜](https://github.com/mousebaoyan/mousepocket)用：保研日历、关键日期、常见问题、两个群的群号，以及经验、资源和回放的列表。每一篇的正文在它自己的地址后面，结尾的斜杠换成 `.json`，比如 `/experiences/submission-1.json`，由同一目录下的 `[slug].json.ts` 生成。数据都来自上面这些文件，不用另外维护。装着旧版 App 的人也在读它们，字段只加，不改不删；App 必需的字段由 `npm run test:site` 检查。
 
 ## 部署
 
