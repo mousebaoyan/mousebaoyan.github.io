@@ -75,7 +75,7 @@ export const groups: Group[] = [
       },
       {
         question: `${forum.name}论坛是什么？如何登录？`,
-        answer: `${forum.name}是鼠群的论坛，群里的问题和经验可以发在论坛上长期保存，方便查找。所有人都可以浏览；发帖和回复仅限鼠群成员，使用 QQ 号登录。`,
+        answer: `${forum.name}是鼠群的论坛，群里的问题和经验可以发在论坛上长期保存，方便查找。查看帖子正文、发帖和回复仅限鼠群成员，使用 QQ 号登录。`,
         link: { label: `前往${forum.name}`, href: forum.url },
       },
       {
