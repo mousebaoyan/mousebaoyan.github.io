@@ -71,6 +71,9 @@ test("the phone app's list has published content only, with real pages", () => {
     assert.equal(date.length, metadata.exactDate === false ? 7 : 10, `${slug}: says a day it doesn't know`);
   }
   for (const [list, fields] of Object.entries(LISTED)) for (const entry of app[list]) hasAll(entry, fields, `${list} in app.json`);
+  // The app takes none of the list when one of these is no day.
+  const days = [...app.phases.map(({ start }) => `2028-${start}`), ...app.milestones.map(({ date }) => date)];
+  for (const day of days) assert.equal(new Date(day).toJSON()?.slice(0, 10), day, `app.json: ${day} is no day`);
   // What it opens is in a file of its own beside each page.
   for (const [collection, fields] of Object.entries(OPENED)) {
     for (const { url } of app[collection]) {
