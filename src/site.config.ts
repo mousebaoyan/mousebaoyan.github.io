@@ -7,7 +7,7 @@ export const site = {
   description:
     "计算机及相关方向同学的保研信息与互助社区：保研日历、实用资源、群友经验与直播回放",
   // 首页展示的群人数，人数变化时改这里
-  memberCount: "1000+",
+  memberCount: "2000+",
 };
 
 // QQ groups are ordered by audience: open community, then the dedicated community.
