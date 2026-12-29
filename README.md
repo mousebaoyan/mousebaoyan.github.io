@@ -33,7 +33,7 @@
 
 网站适配桌面和手机，支持浅色与深色模式（默认跟随系统，导航栏按钮可手动切换；与系统一致时恢复跟随），使用 Markdown 管理文章与资源，通过 GitHub Pages 发布。
 
-网站只做内容展示，不提供评论、投稿等交互功能；提问、讨论和分享都在[鼠洞论坛](https://bbs.mousebaoyan.cn)进行。经验贴、资源与直播回放详情页底部的 [`ForumPrompt.astro`](src/components/ForumPrompt.astro) 指向论坛的「保研问答」版块。
+网站只做内容展示，不提供评论、投稿等交互功能；提问、讨论和分享都在[鼠洞论坛](https://bbs.mousebaoyan.cn)进行，各学院具体的报名和截止时间到[鼠钟](https://ddl.mousebaoyan.cn)查看，导航栏上有两者的入口。经验贴、资源与直播回放详情页底部的 [`ForumPrompt.astro`](src/components/ForumPrompt.astro) 指向论坛的「保研问答」版块。
 
 顶部搜索支持经验贴、资源介绍、直播课件（逐页）和常见问题的全文检索，可按内容类型筛选、查看关键词高亮摘要，并跳转到对应章节或展开具体问题。点击搜索按钮，或使用 `⌘ K` / `Ctrl K` 打开。
 
@@ -230,6 +230,12 @@ node scripts/talks/build-slides.mjs <课件.pdf> <直播文件名> <课件 id>
 ## 部署
 
 推送到 `main` 或手动触发 [网站部署](.github/workflows/deploy.yml) 工作流后，会安装依赖、运行测试、构建网站并部署到 GitHub Pages。只改 README、AGENTS.md、`docs/` 这类不进网站的文件时不部署；文章和资源在 `src/`，课件用 `src/` 里的数据和 `public/` 里的图片与 PDF，改了都照常部署。新触发的部署会取消还在运行的上一次。首次使用需将 **Settings → Pages → Source** 设置为 **GitHub Actions**。
+
+## 相关项目
+
+- [mousehole](https://github.com/mousebaoyan/mousehole)：鼠洞，鼠群的论坛和账号中心
+- [mouseclock](https://github.com/mousebaoyan/mouseclock)：鼠钟，收集各学院的保研通知，到期前提醒
+- [mousepocket](https://github.com/mousebaoyan/mousepocket)：鼠兜，鼠群的安卓 App，将鼠洞、鼠钟和本站合在一起
 
 ---
 
